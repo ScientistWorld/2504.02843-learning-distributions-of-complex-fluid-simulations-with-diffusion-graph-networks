@@ -27,6 +27,22 @@ def samples_r2_accuracy(prediction: np.ndarray, target: np.ndarray) -> list[floa
     return scores
 
 
+def ensemble_mean_r2(prediction: np.ndarray, target: np.ndarray) -> float:
+    if prediction.ndim == 2:
+        prediction = prediction[:, :, None]
+    if target.ndim == 2:
+        target = target[:, :, None]
+    return r2_accuracy(prediction.mean(axis=1), target.mean(axis=1))
+
+
+def ensemble_std_mae(prediction: np.ndarray, target: np.ndarray) -> float:
+    if prediction.ndim == 2:
+        prediction = prediction[:, :, None]
+    if target.ndim == 2:
+        target = target[:, :, None]
+    return float(np.mean(np.abs(prediction.std(axis=1) - target.std(axis=1))))
+
+
 def graph_w2_distance(prediction: np.ndarray, target: np.ndarray) -> float:
     if prediction.ndim == 2:
         prediction = prediction[:, :, None]
@@ -36,4 +52,3 @@ def graph_w2_distance(prediction: np.ndarray, target: np.ndarray) -> float:
     target_points = target.transpose(1, 2, 0).reshape(target.shape[1], -1)
     cost_matrix = dist(target_points, pred_points, metric="sqeuclidean")
     return float(np.sqrt(emd2([], [], cost_matrix)))
-

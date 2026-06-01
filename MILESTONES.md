@@ -4,6 +4,15 @@
 
 ## Progress Log
 
+### [2026-06-01 07:23] - secondary_claims
+- Audited packaged scoring and fixed evaluator trust boundaries: standalone
+  evaluation now loads labels from downloaded benchmark data instead of method
+  artifacts.
+- Added `mean_r2` and `std_mae` to the primary `scores.json` evaluator so the
+  constraint metrics declared in `reference.json` are actually scored.
+- Removed generated job/trajectory/root scaffold artifacts from the git index;
+  submitting a CPU validation job to regenerate scores in the container.
+
 ### [2026-06-01 08:00] - secondary_claims
 - CPU evaluator regression job `4ca73324-124` completed successfully.
 - Confirmed `scripts/evaluate.sh` now rebuilds `scoring/scores.json` with all

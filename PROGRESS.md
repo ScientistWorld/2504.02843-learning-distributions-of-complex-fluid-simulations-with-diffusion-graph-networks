@@ -80,11 +80,22 @@
   the five shifted Ellipse experiments in `scoring/scores.json`, passed
   `python validate.py --compare`, and printed the full six-experiment score
   set. Current milestone is restored to `secondary_claims`.
+- Follow-up packaging audit found that the primary evaluator trusted labels
+  embedded in method artifacts and omitted the `mean_r2`/`std_mae` constraint
+  metrics declared in `reference.json`. The evaluator now reloads trusted
+  targets from `data/downloads/`, computes the missing distribution-statistics
+  metrics, and the next CPU job regenerates `scores.json` inside the container.
+- Generated job and trajectory logs, plus root scaffold files, were removed
+  from the git index so they remain local ignored artifacts rather than shipped
+  benchmark contents.
 
 ## What remains
 
 - Broader paper coverage would require adding the EllipseFlow and Wing tasks,
   which use different state fields, graph sizes, and evaluation metrics.
+- The next meaningful expansion is EllipseFlow in-distribution inference using
+  released checkpoints; it requires a new wrapper/evaluator and additional
+  dataset downloads.
 
 ## Issues encountered
 
@@ -110,6 +121,8 @@
   `checkpoints/ellipse_pretrained` in-distribution artifact directory.
 - Job `4ca73324-124` verified that the evaluator fallback works and that
   `scores.json` now contains every experiment listed in `scoring/TARGETS.md`.
+- Login-node Python lacks NumPy/h5py, so the regenerated `scores.json` must be
+  produced by a CPU validation job in the container.
 
 ## Deviations from Paper
 

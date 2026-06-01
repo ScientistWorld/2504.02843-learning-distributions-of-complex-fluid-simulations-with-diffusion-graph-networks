@@ -92,6 +92,7 @@ shared/
 
 # Agent-generated scaffolding files
 README.md
+!baseline/README.md
 manifest.json
 codex/
 claude_code/

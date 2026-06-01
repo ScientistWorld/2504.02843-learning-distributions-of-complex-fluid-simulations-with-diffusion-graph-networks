@@ -14,9 +14,13 @@ cd "$ROOT"
 
 mkdir -p data/downloads method
 
+DGN4CFD_COMMIT="68311caa40030662f090c86e146d5f6ff19e1410"
 if [ ! -d method/dgn4cfd ]; then
   git clone --depth 1 https://github.com/tum-pbs/dgn4cfd.git method/dgn4cfd
 fi
+git -C method/dgn4cfd remote set-url origin https://github.com/tum-pbs/dgn4cfd.git
+git -C method/dgn4cfd fetch --depth 1 origin "$DGN4CFD_COMMIT"
+git -C method/dgn4cfd checkout "$DGN4CFD_COMMIT"
 
 fetch() {
   local url="$1"

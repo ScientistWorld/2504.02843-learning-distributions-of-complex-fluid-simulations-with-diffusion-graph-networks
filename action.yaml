@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Packaging audit passed: download.sh uses public executable fetches for upstream DGN4CFD and Ellipse data, with no shared-path references found."
+notes: "CPU container validation: regenerate Ellipse scores from trusted downloaded targets, include mean_r2/std_mae constraint metrics, and rerun compare checks."

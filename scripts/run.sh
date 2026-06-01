@@ -33,6 +33,10 @@ for experiment_name in sorted(expected):
         f"does not beat deterministic baseline={baseline_w2}"
     )
     for method in ("dgn", "ldgn"):
+        for metric in ("mean_r2", "std_mae"):
+            assert metric in results[method], (
+                f"{experiment_name}: {method} missing constraint metric {metric}"
+            )
         assert results[method]["sample_r2"] > 0.95, (
             f"{experiment_name}: {method} sample_r2 too low: {results[method]['sample_r2']}"
         )

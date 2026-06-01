@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: core_claim_plus
-notes: "CPU evaluator regression job: verify standalone scripts/evaluate.sh now includes all six Ellipse experiments, including the legacy in-distribution artifact directory, and compare scores."
+action: done
+milestone: secondary_claims
+notes: "Continuation audit complete: standalone evaluation now scores all six Ellipse experiments, validate.py --compare passes, and the packaged DGN/LDGN reproduction supports the paper's Ellipse distribution-learning claims."

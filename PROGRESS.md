@@ -75,6 +75,11 @@
   `checkpoints/ellipse_pretrained` directory name. The evaluator now maps the
   `indist` split to that directory when needed, and the next CPU job asserts
   that all six packaged experiments are present in `scoring/scores.json`.
+- Regression job `4ca73324-124` completed successfully. It reran standalone
+  evaluation in the container, restored `ellipse_indist_distribution` alongside
+  the five shifted Ellipse experiments in `scoring/scores.json`, passed
+  `python validate.py --compare`, and printed the full six-experiment score
+  set. Current milestone is restored to `secondary_claims`.
 
 ## What remains
 
@@ -103,6 +108,8 @@
   split directories were present. `scripts/evaluate.sh` now falls back from
   `checkpoints/ellipse_indist_pretrained` to the existing
   `checkpoints/ellipse_pretrained` in-distribution artifact directory.
+- Job `4ca73324-124` verified that the evaluator fallback works and that
+  `scores.json` now contains every experiment listed in `scoring/TARGETS.md`.
 
 ## Deviations from Paper
 

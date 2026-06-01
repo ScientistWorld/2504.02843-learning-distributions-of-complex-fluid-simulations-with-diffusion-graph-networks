@@ -16,3 +16,4 @@
 - [x] Reach `core_claim_plus`
 - [x] Run OOD Ellipse AOA protocol
 - [x] Reach `secondary_claims`
+- [x] Revalidate standalone evaluator after continuation audit

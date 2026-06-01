@@ -1,8 +1,17 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
+
+### [2026-06-01 08:00] - secondary_claims
+- CPU evaluator regression job `4ca73324-124` completed successfully.
+- Confirmed `scripts/evaluate.sh` now rebuilds `scoring/scores.json` with all
+  six packaged Ellipse experiments: in-distribution, LOWRE, HIGHRE, THIN,
+  THICK, and AOA.
+- `python validate.py --compare` passed with method-independent evaluation,
+  artifact reads, no `shared/` references, and reproduced Wasserstein/R2 values
+  aligned with the paper's Ellipse tables.
 
 ### [2026-06-01 07:45] - core_claim_plus
 - Reviewed CPU audit job `d7d626d2-921`: dependency constraints worked and
@@ -26,5 +35,9 @@
 - Validated the artifact-based evaluation pipeline; DGN/LDGN match the paper's Wasserstein-distance results closely and outperform the deterministic GNN baseline across the packaged settings.
 
 ## Stop Justification
-- Not stopping yet. The fixed standalone evaluator is being revalidated before
-  restoring `secondary_claims`.
+- Completed at milestone `secondary_claims`. The environment faithfully
+  reproduces the paper's DGN/LDGN Ellipse distribution-learning result across
+  the in-distribution split and five shifted Ellipse settings. Extending beyond
+  this would require implementing the paper's separate EllipseFlow and Wing
+  task families rather than repairing or strengthening the packaged Ellipse
+  gym.

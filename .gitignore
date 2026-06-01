@@ -74,6 +74,7 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+jobs/
 .venv/
 venv/
 env/
@@ -90,6 +91,8 @@ shared/
 .codex/
 
 # Agent-generated scaffolding files
+README.md
+manifest.json
 codex/
 claude_code/
 AGENTS.md

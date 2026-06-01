@@ -28,6 +28,9 @@ fi
 dirs=()
 for split in indist lowre highre thin thick aoa; do
   dir="checkpoints/ellipse_${split}_pretrained"
+  if [ "$split" = "indist" ] && [ ! -f "$dir/manifest.json" ] && [ -f checkpoints/ellipse_pretrained/manifest.json ]; then
+    dir="checkpoints/ellipse_pretrained"
+  fi
   if [ -f "$dir/manifest.json" ]; then
     dirs+=("$dir")
   fi

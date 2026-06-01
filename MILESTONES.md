@@ -1,8 +1,19 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-01 07:45] - core_claim_plus
+- Reviewed CPU audit job `d7d626d2-921`: dependency constraints worked and
+  `validate.py --compare` passed, but the standalone evaluator regenerated
+  `scores.json` without the in-distribution experiment.
+- Fixed `scripts/evaluate.sh` to evaluate the legacy
+  `checkpoints/ellipse_pretrained` directory as the `indist` split and added a
+  job-time assertion that all six packaged Ellipse experiments are scored.
+- Temporarily downgraded the current milestone while the fixed evaluator is
+  being revalidated; restoring `secondary_claims` requires the next job to
+  produce a complete six-experiment `scores.json`.
 
 ### [2026-06-01 07:15] - secondary_claims
 - Audited the reset workspace for method fidelity, evaluation independence, scoring coverage, and deliverable completeness.
@@ -15,4 +26,5 @@
 - Validated the artifact-based evaluation pipeline; DGN/LDGN match the paper's Wasserstein-distance results closely and outperform the deterministic GNN baseline across the packaged settings.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`; extending beyond this would require adding the paper's other task families rather than improving the already packaged Ellipse benchmark.
+- Not stopping yet. The fixed standalone evaluator is being revalidated before
+  restoring `secondary_claims`.

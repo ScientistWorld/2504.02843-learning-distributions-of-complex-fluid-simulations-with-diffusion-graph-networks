@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: secondary_claims
-notes: "CPU test-node audit job: verify fresh dependency constraints keep Torch 2.4/PyG aligned, run standalone scripts/evaluate.sh over existing Ellipse artifacts, and compare scores."
+milestone: core_claim_plus
+notes: "CPU evaluator regression job: verify standalone scripts/evaluate.sh now includes all six Ellipse experiments, including the legacy in-distribution artifact directory, and compare scores."

@@ -68,6 +68,13 @@
   paper's graph DDPM/latent graph DDPM implementation, evaluation remains
   artifact-based and method-independent, and `python validate.py --compare`
   passes across all packaged experiments.
+- CPU audit job `d7d626d2-921` verified the container dependency constraints:
+  Torch `2.4.1+cu121` and `torch_cluster 1.6.3+pt24cu121` are aligned.
+  The same job exposed a standalone evaluator coverage regression where the
+  in-distribution artifacts were skipped because that run uses the legacy
+  `checkpoints/ellipse_pretrained` directory name. The evaluator now maps the
+  `indist` split to that directory when needed, and the next CPU job asserts
+  that all six packaged experiments are present in `scoring/scores.json`.
 
 ## What remains
 
@@ -91,6 +98,11 @@
   unconstrained install could upgrade Torch away from the PyG CUDA wheel
   version. `environment/setup.sh` now applies explicit Torch/Torchvision/Triton
   constraints during the remaining dependency install.
+- Job `d7d626d2-921` passed validation but revealed that standalone multi-split
+  evaluation skipped `ellipse_indist_distribution` when out-of-distribution
+  split directories were present. `scripts/evaluate.sh` now falls back from
+  `checkpoints/ellipse_indist_pretrained` to the existing
+  `checkpoints/ellipse_pretrained` in-distribution artifact directory.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -37,3 +37,8 @@
 - Job `d36a3ebb-06c` completed LOWRE, HIGHRE, THIN, and THICK Ellipse OOD protocols.
 - DGN and LDGN stayed close to the paper's reported Tables 5 and 7 values on every completed OOD split.
 - The next submitted job adds the remaining 10-degree angle-of-attack Ellipse test split.
+
+### [2026-06-01 06:05] - secondary_claims
+- Job `1bb35b8f-c4f` completed the 24-system 10-degree angle-of-attack Ellipse split.
+- AOA `w2_graph` reproduced the paper trend: DGN `0.6008`, LDGN `0.5887`, deterministic GNN `1.4278`.
+- All six packaged Ellipse Table 5/7 splits now score DGN, LDGN, and deterministic GNN with benefit and constraint metrics.

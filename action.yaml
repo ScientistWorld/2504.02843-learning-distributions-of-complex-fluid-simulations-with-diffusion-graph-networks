@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim_plus
-notes: "Run the remaining Ellipse AOA protocol with 24 systems, 200 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."
+action: done
+milestone: secondary_claims
+notes: "Reproduced all packaged Ellipse Table 5/7 splits (INDIST, LOWRE, HIGHRE, THIN, THICK, AOA) with official DGN/LDGN checkpoints and deterministic GNN baseline; broader EllipseFlow/Wing tasks remain future work."

@@ -52,11 +52,18 @@
 - These shifted-setting results reproduce the paper's core distributional
   advantage beyond the minimum in-distribution setting. Current milestone is
   `core_claim_plus`.
+- AOA job `1bb35b8f-c4f` completed the remaining 24-system angle-of-attack
+  split with the paper's 200-sample/50-denoising-step protocol.
+- Reproduced AOA scores:
+  - DGN: `sample_r2 = 0.9669`, `w2_graph = 0.6008`
+  - LDGN: `sample_r2 = 0.9662`, `w2_graph = 0.5887`
+  - deterministic GNN baseline: `sample_r2 = 0.9586`, `w2_graph = 1.4278`
+- The packaged Ellipse gym now covers the in-distribution split plus LOWRE,
+  HIGHRE, THIN, THICK, and AOA shifted settings. Current milestone is
+  `secondary_claims`.
 
 ## What remains
 
-- Run the final Ellipse AOA protocol to cover the remaining Ellipse column in
-  Tables 5 and 7.
 - Broader paper coverage would require adding the EllipseFlow and Wing tasks,
   which use different state fields, graph sizes, and evaluation metrics.
 

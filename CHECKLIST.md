@@ -14,4 +14,5 @@
 - [x] Run full Ellipse in-distribution 50-system/200-sample protocol
 - [x] Run OOD Ellipse LOWRE/HIGHRE/THIN/THICK protocols
 - [x] Reach `core_claim_plus`
-- [ ] Run OOD Ellipse AOA protocol
+- [x] Run OOD Ellipse AOA protocol
+- [x] Reach `secondary_claims`

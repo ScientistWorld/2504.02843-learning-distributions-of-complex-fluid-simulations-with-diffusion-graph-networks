@@ -35,9 +35,4 @@
 - Validated the artifact-based evaluation pipeline; DGN/LDGN match the paper's Wasserstein-distance results closely and outperform the deterministic GNN baseline across the packaged settings.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`. The environment faithfully
-  reproduces the paper's DGN/LDGN Ellipse distribution-learning result across
-  the in-distribution split and five shifted Ellipse settings. Extending beyond
-  this would require implementing the paper's separate EllipseFlow and Wing
-  task families rather than repairing or strengthening the packaged Ellipse
-  gym.
+- Completed at milestone `secondary_claims`.

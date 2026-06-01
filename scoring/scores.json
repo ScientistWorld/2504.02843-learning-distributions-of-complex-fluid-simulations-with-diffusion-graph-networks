@@ -389,6 +389,58 @@
         ],
         "num_samples": 200
       }
+    },
+    "ellipse_aoa_distribution": {
+      "results": {
+        "dgn": {
+          "sample_r2": 0.9668524182712038,
+          "w2_graph": 0.6007866532945564,
+          "param_count_M": 3.526914,
+          "num_denoising_steps": 50.0
+        },
+        "ldgn": {
+          "sample_r2": 0.9662102391198277,
+          "w2_graph": 0.5887154977203329,
+          "param_count_M": 3.618077,
+          "num_denoising_steps": 50.0
+        },
+        "vanilla_gnn": {
+          "sample_r2": 0.9586219862103462,
+          "w2_graph": 1.4278463773520411,
+          "param_count_M": 3.527525,
+          "num_denoising_steps": 0.0
+        }
+      },
+      "_metadata": {
+        "dataset": "pOnEllipseAoA10",
+        "system_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "num_samples": 200
+      }
     }
   }
 }

@@ -17,6 +17,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions-dir", type=Path, default=Path("checkpoints/ellipse_pretrained"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
+    parser.add_argument("--merge-existing", action="store_true", help="Preserve other experiments already in scores.json.")
     args = parser.parse_args()
 
     manifest_path = args.predictions_dir / "manifest.json"
@@ -48,17 +49,19 @@ def main() -> None:
             entry["num_denoising_steps"] = 0.0
         results[method] = entry
 
-    scores = {
-        "experiments": {
-            "ellipse_indist_distribution": {
-                "results": results,
-                "_metadata": {
-                    "dataset": manifest.get("dataset"),
-                    "system_indices": manifest.get("system_indices"),
-                    "num_samples": manifest.get("num_samples"),
-                },
-            }
-        }
+    experiment_name = manifest.get("experiment", "ellipse_indist_distribution")
+    if args.merge_existing and args.scores.exists():
+        with args.scores.open() as f:
+            scores = json.load(f)
+    else:
+        scores = {"experiments": {}}
+    scores.setdefault("experiments", {})[experiment_name] = {
+        "results": results,
+        "_metadata": {
+            "dataset": manifest.get("dataset"),
+            "system_indices": manifest.get("system_indices"),
+            "num_samples": manifest.get("num_samples"),
+        },
     }
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     with args.scores.open("w") as f:

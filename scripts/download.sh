@@ -4,6 +4,7 @@ set -euo pipefail
 # Estimated download size for the core Ellipse reproduction:
 # - upstream code + released checkpoints: about 1.5 GB
 # - pOnEllipse in-distribution test data: about 2 MB
+# - four pOnEllipse OOD test datasets: about 9 MB total
 # - pOnEllipse training data: about 222 MB (included for reusable training)
 # Total disk use after unpack/clone: about 1.8 GB.
 
@@ -29,6 +30,22 @@ fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllips
   "data/downloads/pOnEllipseInDist.h5"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseInDist.npy" \
   "data/downloads/TimeEllipseInDist.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseLowRe.h5" \
+  "data/downloads/pOnEllipseLowRe.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseLowRe.npy" \
+  "data/downloads/TimeEllipseLowRe.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseHighRe.h5" \
+  "data/downloads/pOnEllipseHighRe.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseHighRe.npy" \
+  "data/downloads/TimeEllipseHighRe.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseThin.h5" \
+  "data/downloads/pOnEllipseThin.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseThin.npy" \
+  "data/downloads/TimeEllipseThin.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseThick.h5" \
+  "data/downloads/pOnEllipseThick.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseThick.npy" \
+  "data/downloads/TimeEllipseThick.npy"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseTrain.h5" \
   "data/downloads/pOnEllipseTrain.h5"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseTrain.npy" \

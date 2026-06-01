@@ -27,3 +27,8 @@
 - Job `16c680ff-bc4` completed on five held-out Ellipse systems with 80 samples and 50 denoising steps.
 - DGN reproduced the paper's core distributional effect: `w2_graph = 0.2609` vs deterministic GNN `0.8845`.
 - LDGN also reproduced the reported improvement: `w2_graph = 0.2372`, close to the paper reference `0.23`.
+
+### [2026-06-01 05:31] - core_claim
+- Job `48d79eac-be2` completed the full Ellipse in-distribution protocol on 50 systems with 200 samples and 50 denoising steps.
+- Reproduced DGN `w2_graph = 0.2566` and LDGN `w2_graph = 0.2541`, both far below deterministic GNN `w2_graph = 0.9778`.
+- Updated the next job to run the four Ellipse OOD settings from the paper.

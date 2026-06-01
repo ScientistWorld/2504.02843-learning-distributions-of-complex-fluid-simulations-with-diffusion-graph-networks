@@ -25,6 +25,40 @@ if str(UPSTREAM) not in sys.path:
 import dgn4cfd as dgn  # noqa: E402
 
 
+DATASETS = {
+    "indist": {
+        "data": "pOnEllipseInDist.h5",
+        "time": "TimeEllipseInDist.npy",
+        "experiment": "ellipse_indist_distribution",
+        "label": "pOnEllipseInDist",
+    },
+    "lowre": {
+        "data": "pOnEllipseLowRe.h5",
+        "time": "TimeEllipseLowRe.npy",
+        "experiment": "ellipse_lowre_distribution",
+        "label": "pOnEllipseLowRe",
+    },
+    "highre": {
+        "data": "pOnEllipseHighRe.h5",
+        "time": "TimeEllipseHighRe.npy",
+        "experiment": "ellipse_highre_distribution",
+        "label": "pOnEllipseHighRe",
+    },
+    "thin": {
+        "data": "pOnEllipseThin.h5",
+        "time": "TimeEllipseThin.npy",
+        "experiment": "ellipse_thin_distribution",
+        "label": "pOnEllipseThin",
+    },
+    "thick": {
+        "data": "pOnEllipseThick.h5",
+        "time": "TimeEllipseThick.npy",
+        "experiment": "ellipse_thick_distribution",
+        "label": "pOnEllipseThick",
+    },
+}
+
+
 class Compose:
     def __init__(self, transforms):
         self.transforms = list(transforms)
@@ -87,6 +121,7 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=WORKSPACE / "data" / "downloads")
     parser.add_argument("--checkpoint-dir", type=Path, default=UPSTREAM / "examples" / "Ellipse" / "checkpoints")
     parser.add_argument("--output-dir", type=Path, default=WORKSPACE / "checkpoints" / "ellipse_pretrained")
+    parser.add_argument("--dataset", choices=sorted(DATASETS), default="indist")
     parser.add_argument("--methods", nargs="+", default=["dgn", "vanilla_gnn"])
     parser.add_argument("--num-systems", type=int, default=1)
     parser.add_argument("--num-samples", type=int, default=8)
@@ -100,8 +135,9 @@ def main() -> None:
     np.random.seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    data_file = args.data_dir / "pOnEllipseInDist.h5"
-    time_file = args.data_dir / "TimeEllipseInDist.npy"
+    dataset_cfg = DATASETS[args.dataset]
+    data_file = args.data_dir / dataset_cfg["data"]
+    time_file = args.data_dir / dataset_cfg["time"]
     if not data_file.exists() or not time_file.exists():
         raise FileNotFoundError("Run scripts/download.sh before running the method.")
     if not args.checkpoint_dir.exists():
@@ -125,8 +161,8 @@ def main() -> None:
         if stale_manifest.exists():
             stale_manifest.unlink()
     metadata = {
-        "experiment": "ellipse_indist_distribution",
-        "dataset": "pOnEllipseInDist",
+        "experiment": dataset_cfg["experiment"],
+        "dataset": dataset_cfg["label"],
         "system_indices": indices,
         "num_samples": args.num_samples,
         "denoising_steps": args.denoising_steps,

@@ -1,7 +1,8 @@
 # Constraints
 
-- Use the same `pOnEllipseInDist` data files and preprocessing ranges as the
-  benchmark unless reporting a separate experiment name.
+- Use the named `pOnEllipseInDist`, `pOnEllipseLowRe`, `pOnEllipseHighRe`,
+  `pOnEllipseThin`, and `pOnEllipseThick` files and preprocessing ranges for
+  the corresponding benchmark experiments.
 - Do not evaluate by calling code in `method/`; write prediction artifacts and
   run `scripts/evaluate.sh`.
 - Direct comparisons to `dgn` should use the same 10-state training regime and

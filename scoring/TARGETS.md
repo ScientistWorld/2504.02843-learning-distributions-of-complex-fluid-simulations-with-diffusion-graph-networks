@@ -16,3 +16,63 @@ Secondary targets and constraints:
   change is explicitly reported as a resource-scaled variant.
 - Keep `num_denoising_steps` fixed when making direct comparisons to the
   reference DGN result.
+
+## ellipse_lowre_distribution
+
+Optimize generated pressure-field distributions on the lower-Reynolds-number
+Ellipse benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
+  with the in-distribution setting.
+
+## ellipse_highre_distribution
+
+Optimize generated pressure-field distributions on the higher-Reynolds-number
+Ellipse benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
+  with the in-distribution setting.
+
+## ellipse_thin_distribution
+
+Optimize generated pressure-field distributions on the thinner-geometry Ellipse
+benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
+  with the in-distribution setting.
+
+## ellipse_thick_distribution
+
+Optimize generated pressure-field distributions on the thicker-geometry Ellipse
+benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
+  with the in-distribution setting.

@@ -6,3 +6,25 @@ This experiment checks whether generated pressure fields for held-out Ellipse
 simulations match the full distribution of simulated equilibrium states. It
 compares a deterministic GNN baseline against distribution-generating methods
 using both best-sample accuracy and graph-wise Wasserstein distance.
+
+## ellipse_lowre_distribution
+
+This experiment checks whether the same pressure-field distribution benchmark
+continues to work when the test simulations have lower Reynolds numbers than
+the in-distribution data.
+
+## ellipse_highre_distribution
+
+This experiment checks whether generated pressure-field distributions remain
+accurate when the test simulations have higher Reynolds numbers than the
+in-distribution data.
+
+## ellipse_thin_distribution
+
+This experiment checks whether the distributional predictor remains reliable
+when the test ellipses are thinner than the training-domain geometries.
+
+## ellipse_thick_distribution
+
+This experiment checks whether the distributional predictor remains reliable
+when the test ellipses are thicker than the training-domain geometries.

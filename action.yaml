@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Run the full Ellipse in-distribution protocol with 50 systems, 200 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."
+notes: "Run the four Ellipse OOD protocols (LOWRE/HIGHRE/THIN/THICK) with 50 systems, 200 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."

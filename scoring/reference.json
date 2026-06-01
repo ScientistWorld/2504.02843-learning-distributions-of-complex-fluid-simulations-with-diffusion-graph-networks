@@ -2,48 +2,82 @@
   "experiments": {
     "ellipse_indist_distribution": {
       "description": "pOnEllipse in-distribution pressure-field distribution learning from 10 observed trajectory states. Reference values are from the paper's Ellipse INDIST columns in Tables 5 and 7, with parameter counts from Table 1.",
-      "weight": 1.0,
+      "weight": 0.4,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {
-          "higher_is_better": true,
-          "coefficient": 0.6
-        },
-        "w2_graph": {
-          "higher_is_better": false,
-          "coefficient": -1.0
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1
-        },
-        "num_denoising_steps": {
-          "higher_is_better": false,
-          "coefficient": -0.02
-        }
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
       },
       "results": {
-        "vanilla_gnn": {
-          "type": "baseline",
-          "sample_r2": 0.984,
-          "w2_graph": 0.96,
-          "param_count_M": 3.51,
-          "num_denoising_steps": 0
-        },
-        "dgn": {
-          "type": "proposed",
-          "sample_r2": 0.994,
-          "w2_graph": 0.29,
-          "param_count_M": 3.51,
-          "num_denoising_steps": 50
-        },
-        "ldgn": {
-          "type": "proposed",
-          "sample_r2": 0.995,
-          "w2_graph": 0.23,
-          "param_count_M": 3.52,
-          "num_denoising_steps": 50
-        }
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.984, "w2_graph": 0.96, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.994, "w2_graph": 0.29, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.995, "w2_graph": 0.23, "param_count_M": 3.52, "num_denoising_steps": 50}
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "description": "pOnEllipse lower-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse LOWRE columns in Tables 5 and 7.",
+      "weight": 0.15,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+      },
+      "results": {
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.991, "w2_graph": 0.70, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.997, "w2_graph": 0.21, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.998, "w2_graph": 0.17, "param_count_M": 3.52, "num_denoising_steps": 50}
+      }
+    },
+    "ellipse_highre_distribution": {
+      "description": "pOnEllipse higher-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse HIGHRE columns in Tables 5 and 7.",
+      "weight": 0.15,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+      },
+      "results": {
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.974, "w2_graph": 1.32, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.988, "w2_graph": 0.42, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.986, "w2_graph": 0.42, "param_count_M": 3.52, "num_denoising_steps": 50}
+      }
+    },
+    "ellipse_thin_distribution": {
+      "description": "pOnEllipse thinner-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THIN columns in Tables 5 and 7.",
+      "weight": 0.15,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+      },
+      "results": {
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.992, "w2_graph": 0.35, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.994, "w2_graph": 0.16, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.997, "w2_graph": 0.10, "param_count_M": 3.52, "num_denoising_steps": 50}
+      }
+    },
+    "ellipse_thick_distribution": {
+      "description": "pOnEllipse thicker-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THICK columns in Tables 5 and 7.",
+      "weight": 0.15,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+      },
+      "results": {
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.964, "w2_graph": 2.15, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.992, "w2_graph": 0.56, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.991, "w2_graph": 0.57, "param_count_M": 3.52, "num_denoising_steps": 50}
       }
     }
   }

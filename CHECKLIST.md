@@ -11,4 +11,6 @@
 - [x] Complete first compute smoke job
 - [x] Reach `method_runs`
 - [x] Run enough samples/systems to support `core_claim`
-- [ ] Run full Ellipse in-distribution 50-system/200-sample protocol
+- [x] Run full Ellipse in-distribution 50-system/200-sample protocol
+- [ ] Run OOD Ellipse LOWRE/HIGHRE/THIN/THICK protocols
+- [ ] Reach `core_claim_plus`

@@ -10,8 +10,10 @@ NUM_SAMPLES="${NUM_SAMPLES:-50}"
 DENOISING_STEPS="${DENOISING_STEPS:-50}"
 BATCH_SIZE="${BATCH_SIZE:-25}"
 OUTPUT_DIR="${OUTPUT_DIR:-checkpoints/ellipse_pretrained}"
+DATASET="${DATASET:-indist}"
 
 python method/reproduction/run_ellipse_pretrained.py \
+  --dataset "$DATASET" \
   --methods $METHODS \
   --num-systems "$NUM_SYSTEMS" \
   --num-samples "$NUM_SAMPLES" \

@@ -34,12 +34,19 @@
 - This supports the paper's central claim: graph diffusion models recover the
   pressure-field distribution much better than a deterministic GNN while
   preserving high sample accuracy. Current milestone is `core_claim`.
+- Full in-distribution job `48d79eac-be2` completed successfully on 50 held-out
+  systems with 200 samples and the paper's 50 denoising steps.
+- Reproduced full-protocol scores:
+  - DGN: `sample_r2 = 0.9950`, `w2_graph = 0.2566`
+  - LDGN: `sample_r2 = 0.9956`, `w2_graph = 0.2541`
+  - deterministic GNN baseline: `sample_r2 = 0.9836`, `w2_graph = 0.9778`
+- The full run remains aligned with the paper's Tables 5 and 7 and confirms
+  the central distribution-learning claim at the paper's reported sample count.
 
 ## What remains
 
-- Run the full 50-system/200-sample Ellipse in-distribution protocol to reduce
-  subset variance.
-- Compare the full reproduced DGN/LDGN/baseline metrics with Tables 5 and 7.
+- Run the four Ellipse OOD protocols: LOWRE, HIGHRE, THIN, and THICK.
+- Compare OOD reproduced DGN/LDGN/baseline metrics with Tables 5 and 7.
 
 ## Issues encountered
 
@@ -60,7 +67,7 @@
 - The first submitted job used one held-out Ellipse system, eight generated
   samples, and ten denoising steps as a smoke test.
 - Job `16c680ff-bc4` used five held-out systems and 80 samples. The next job
-  uses the paper's full 50-system/200-sample in-distribution protocol.
+  used the paper's full 50-system/200-sample in-distribution protocol.
 - The first job uses released official checkpoints rather than retraining for
   5000 epochs. The method implementation and checkpoints are the paper authors'
   DGN4CFD release.

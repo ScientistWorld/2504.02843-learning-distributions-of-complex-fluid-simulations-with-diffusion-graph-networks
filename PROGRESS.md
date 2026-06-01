@@ -12,6 +12,9 @@
 - `eval/evaluate_ellipse.py` computes sample `R^2` and graph-wise
   Wasserstein-2 from artifacts without importing from `method/`.
 - `scoring/reference.json` validates.
+- `scripts/evaluate.sh` works standalone: with no `PREDICTIONS_DIR` it
+  rebuilds all available split scores, and with `PREDICTIONS_DIR` it evaluates
+  one artifact directory for reusable method comparisons.
 
 ## Results achieved
 
@@ -61,6 +64,10 @@
 - The packaged Ellipse gym now covers the in-distribution split plus LOWRE,
   HIGHRE, THIN, THICK, and AOA shifted settings. Current milestone is
   `secondary_claims`.
+- Continuation audit restored `secondary_claims`: the method code is the
+  paper's graph DDPM/latent graph DDPM implementation, evaluation remains
+  artifact-based and method-independent, and `python validate.py --compare`
+  passes across all packaged experiments.
 
 ## What remains
 
@@ -80,6 +87,10 @@
   before evaluation because LDGN loading omitted the required `ae-nt10.chk`
   autoencoder checkpoint. The wrapper now passes that checkpoint exactly as the
   paper authors' inference notebook does.
+- Continuation audit found a fresh-container dependency risk where an
+  unconstrained install could upgrade Torch away from the PyG CUDA wheel
+  version. `environment/setup.sh` now applies explicit Torch/Torchvision/Triton
+  constraints during the remaining dependency install.
 
 ## Deviations from Paper
 

@@ -4,15 +4,46 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-PREDICTIONS_DIR="${PREDICTIONS_DIR:-checkpoints/ellipse_pretrained}"
-MERGE_SCORES="${MERGE_SCORES:-0}"
+SCORES_PATH="${SCORES_PATH:-scoring/scores.json}"
 
-EXTRA_ARGS=()
-if [ "$MERGE_SCORES" = "1" ]; then
-  EXTRA_ARGS+=(--merge-existing)
+evaluate_one() {
+  local predictions_dir="$1"
+  local merge_scores="$2"
+  local extra_args=()
+  if [ "$merge_scores" = "1" ]; then
+    extra_args+=(--merge-existing)
+  fi
+
+  python eval/evaluate_ellipse.py \
+    --predictions-dir "$predictions_dir" \
+    --scores "$SCORES_PATH" \
+    "${extra_args[@]}"
+}
+
+if [ -n "${PREDICTIONS_DIR:-}" ]; then
+  evaluate_one "$PREDICTIONS_DIR" "${MERGE_SCORES:-0}"
+  exit 0
 fi
 
-python eval/evaluate_ellipse.py \
-  --predictions-dir "$PREDICTIONS_DIR" \
-  --scores scoring/scores.json \
-  "${EXTRA_ARGS[@]}"
+dirs=()
+for split in indist lowre highre thin thick aoa; do
+  dir="checkpoints/ellipse_${split}_pretrained"
+  if [ -f "$dir/manifest.json" ]; then
+    dirs+=("$dir")
+  fi
+done
+
+if [ "${#dirs[@]}" -eq 0 ] && [ -f checkpoints/ellipse_pretrained/manifest.json ]; then
+  dirs+=(checkpoints/ellipse_pretrained)
+fi
+
+if [ "${#dirs[@]}" -eq 0 ]; then
+  echo "No prediction artifacts found. Set PREDICTIONS_DIR or run scripts/method.sh first." >&2
+  exit 1
+fi
+
+merge=0
+for dir in "${dirs[@]}"; do
+  evaluate_one "$dir" "$merge"
+  merge=1
+done

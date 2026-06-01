@@ -1,0 +1,27 @@
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "dgn": {
+          "sample_r2": 0.9961802735924721,
+          "w2_graph": 0.19760320117738905,
+          "param_count_M": 3.526914,
+          "num_denoising_steps": 10.0
+        },
+        "vanilla_gnn": {
+          "sample_r2": 0.9959315657615662,
+          "w2_graph": 0.34425863518022154,
+          "param_count_M": 3.527525,
+          "num_denoising_steps": 0.0
+        }
+      },
+      "_metadata": {
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          0
+        ],
+        "num_samples": 8
+      }
+    }
+  }
+}

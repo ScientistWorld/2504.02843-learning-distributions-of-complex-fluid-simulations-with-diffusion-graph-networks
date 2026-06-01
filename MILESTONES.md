@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -22,3 +22,8 @@
 ### [2026-06-01 05:17] - method_runs
 - Core job `33ab7422-25c` failed while loading LDGN because the wrapper did not pass `ae-nt10.chk`.
 - Fixed LDGN checkpoint loading to match the official inference notebook.
+
+### [2026-06-01 05:20] - core_claim
+- Job `16c680ff-bc4` completed on five held-out Ellipse systems with 80 samples and 50 denoising steps.
+- DGN reproduced the paper's core distributional effect: `w2_graph = 0.2609` vs deterministic GNN `0.8845`.
+- LDGN also reproduced the reported improvement: `w2_graph = 0.2372`, close to the paper reference `0.23`.

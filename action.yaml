@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Retry the core Ellipse reproduction after fixing LDGN autoencoder checkpoint loading."
+milestone: core_claim
+notes: "Run the full Ellipse in-distribution protocol with 50 systems, 200 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."

@@ -25,11 +25,21 @@
   Because the run is intentionally tiny, the current milestone is
   `method_runs`; the next job scales to more systems and the paper's 50
   denoising steps.
+- Core job `16c680ff-bc4` completed successfully on five held-out Ellipse
+  systems with 80 samples and the paper's 50 denoising steps.
+- Reproduced core scores:
+  - DGN: `sample_r2 = 0.9956`, `w2_graph = 0.2609`
+  - LDGN: `sample_r2 = 0.9962`, `w2_graph = 0.2372`
+  - deterministic GNN baseline: `sample_r2 = 0.9871`, `w2_graph = 0.8845`
+- This supports the paper's central claim: graph diffusion models recover the
+  pressure-field distribution much better than a deterministic GNN while
+  preserving high sample accuracy. Current milestone is `core_claim`.
 
 ## What remains
 
-- Run a core-claim job with more systems, 50 denoising steps, and LDGN included.
-- Compare reproduced DGN and baseline metrics with Tables 5 and 7.
+- Run the full 50-system/200-sample Ellipse in-distribution protocol to reduce
+  subset variance.
+- Compare the full reproduced DGN/LDGN/baseline metrics with Tables 5 and 7.
 
 ## Issues encountered
 
@@ -47,9 +57,10 @@
 
 ## Deviations from Paper
 
-- The first submitted job uses one held-out Ellipse system, eight generated
-  samples, and ten denoising steps as a smoke test. The paper reports 50
-  denoising steps and 200 samples over the full held-out sets.
+- The first submitted job used one held-out Ellipse system, eight generated
+  samples, and ten denoising steps as a smoke test.
+- Job `16c680ff-bc4` used five held-out systems and 80 samples. The next job
+  uses the paper's full 50-system/200-sample in-distribution protocol.
 - The first job uses released official checkpoints rather than retraining for
   5000 epochs. The method implementation and checkpoints are the paper authors'
   DGN4CFD release.

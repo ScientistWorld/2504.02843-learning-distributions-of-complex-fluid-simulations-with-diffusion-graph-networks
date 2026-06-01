@@ -10,4 +10,5 @@
 - [x] Add scoring reference and target docs
 - [x] Complete first compute smoke job
 - [x] Reach `method_runs`
-- [ ] Run enough samples/systems to support `core_claim`
+- [x] Run enough samples/systems to support `core_claim`
+- [ ] Run full Ellipse in-distribution 50-system/200-sample protocol

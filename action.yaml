@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Official DGN/LDGN Ellipse artifacts reproduce the central distribution-learning claim: best diffusion w2_graph beats the deterministic GNN baseline with sample_r2 > 0.95 across all six packaged settings; train/test split scores are complete and non-identical."
+notes: "Packaging audit passed: download.sh uses public executable fetches for upstream DGN4CFD and Ellipse data, with no shared-path references found."

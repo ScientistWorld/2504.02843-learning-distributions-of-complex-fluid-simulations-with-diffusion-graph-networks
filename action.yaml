@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Smoke-test the DGN Ellipse checkpoint plus deterministic GNN baseline on one held-out system; verify artifact evaluation and scoring."
+milestone: method_runs
+notes: "Run the core Ellipse reproduction on 5 held-out systems with 80 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."

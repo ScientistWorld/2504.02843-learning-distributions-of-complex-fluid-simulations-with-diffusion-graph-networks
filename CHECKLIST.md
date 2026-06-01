@@ -8,6 +8,6 @@
 - [x] Add method wrapper for released Ellipse checkpoints
 - [x] Add artifact-based evaluator
 - [x] Add scoring reference and target docs
-- [ ] Complete first compute smoke job
-- [ ] Reach `method_runs`
+- [x] Complete first compute smoke job
+- [x] Reach `method_runs`
 - [ ] Run enough samples/systems to support `core_claim`

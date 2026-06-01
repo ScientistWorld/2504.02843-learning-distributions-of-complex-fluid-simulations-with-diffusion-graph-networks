@@ -15,14 +15,20 @@
 
 ## Results achieved
 
-No compute job has completed yet. Current milestone remains `none`.
+- Smoke job `aaaed16e-b69` completed successfully on one held-out Ellipse
+  system with 8 samples and 10 denoising steps.
+- Reproduced smoke scores:
+  - DGN: `sample_r2 = 0.9962`, `w2_graph = 0.1976`
+  - deterministic GNN baseline: `sample_r2 = 0.9959`, `w2_graph = 0.3443`
+- These numbers are plausible against the paper's Ellipse reference values and
+  already show the expected lower distributional Wasserstein distance for DGN.
+  Because the run is intentionally tiny, the current milestone is
+  `method_runs`; the next job scales to more systems and the paper's 50
+  denoising steps.
 
 ## What remains
 
-- Run the smoke job to verify container dependencies, checkpoint loading,
-  sampling, evaluation, and `scores.json` generation.
-- If the smoke job succeeds, increase samples/systems toward the paper protocol
-  and include LDGN.
+- Run a core-claim job with more systems, 50 denoising steps, and LDGN included.
 - Compare reproduced DGN and baseline metrics with Tables 5 and 7.
 
 ## Issues encountered

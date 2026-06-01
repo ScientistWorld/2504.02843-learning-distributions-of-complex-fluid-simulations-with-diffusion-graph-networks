@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -13,3 +13,8 @@
 - Audited `method/` and confirmed the wrapper runs the paper authors' DGN/LDGN code rather than a surrogate.
 - Audited `eval/` and confirmed it reads saved prediction artifacts without importing from `method/`.
 - Fixed output cleanup so stale artifacts cannot leak into later scores.
+
+### [2026-06-01 05:14] - method_runs
+- Smoke job `aaaed16e-b69` completed with exit code 0.
+- DGN and deterministic GNN artifacts were generated and scored by `scripts/evaluate.sh`.
+- Validation with `python validate.py --compare` passed.

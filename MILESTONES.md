@@ -12,4 +12,4 @@
 - Restored the milestone to `secondary_claims`.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`. The packaged reproduction covers the paper's Ellipse in-distribution and shifted-setting claims with official DGN/LDGN checkpoints and independent artifact-based evaluation. Extending further would require adding the separate EllipseFlow or Wing benchmarks.
+- Completed at milestone `secondary_claims`.

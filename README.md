@@ -150,12 +150,29 @@ Run `scripts/evaluate.sh` to write `scoring/scores.json`. Set
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 20m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 06:35] - secondary_claims
+- Audited the inherited reproduction after the milestone reset.
+- Confirmed the implementation wraps the paper authors' DGN4CFD graph diffusion and latent graph diffusion checkpoints rather than using a surrogate.
+- Confirmed `eval/` reads saved prediction artifacts without importing from `method/`.
+- Verified `python validate.py --compare` passes and compares six Ellipse experiments against the paper references: in-distribution, LOWRE, HIGHRE, THIN, THICK, and AOA.
+- Restored the milestone to `secondary_claims`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.

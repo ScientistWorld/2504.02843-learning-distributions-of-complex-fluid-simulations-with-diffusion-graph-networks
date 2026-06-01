@@ -103,3 +103,22 @@ Secondary targets and constraints:
 - Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
+
+## ellipseflow_indist_distribution
+
+Optimize generated velocity-pressure field distributions on the
+`uvpAroundEllipseInDist` benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
+- Keep `param_count_M` at or below the paper-scale reproduced models unless the
+  change is explicitly reported as a resource-scaled variant.
+- Keep `num_denoising_steps` fixed when making direct comparisons to the
+  paper's reference setting.

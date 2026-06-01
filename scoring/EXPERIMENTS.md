@@ -35,3 +35,10 @@ when the test ellipses are thicker than the training-domain geometries.
 This experiment checks whether generated pressure-field distributions remain
 reliable when the ellipse is rotated relative to the free-stream direction, a
 shift not present in the training-domain trajectories.
+
+## ellipseflow_indist_distribution
+
+This experiment checks whether generated velocity-pressure fields around the
+ellipse match the full distribution of simulated equilibrium states on a larger
+interior flow graph. It uses the same artifact interface and compares
+deterministic single-field prediction against sample-generating methods.

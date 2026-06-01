@@ -2,17 +2,18 @@
 
 The evaluator reads artifacts in `checkpoints/ellipse_pretrained/` by default.
 Runs may also point `PREDICTIONS_DIR` at split-specific directories such as
-`checkpoints/ellipse_lowre_pretrained/` or `checkpoints/ellipse_aoa_pretrained/`.
+`checkpoints/ellipse_lowre_pretrained/`, `checkpoints/ellipse_aoa_pretrained/`,
+or `checkpoints/ellipseflow_indist_pretrained/`.
 Each `.npz` artifact contains:
 
-- `prediction`: generated pressure samples with shape `(nodes, samples, fields)`.
+- `prediction`: generated state samples with shape `(nodes, samples, fields)`.
 - `method`: method name matching `scoring/reference.json`.
 - `system_index`: integer index of the simulation case in the corresponding
   benchmark file.
 
-Ground-truth pressure states are loaded by the evaluator from the trusted
-benchmark files under `data/downloads/`. The evaluator does not trust labels
-embedded in prediction artifacts.
+Ground-truth states are loaded by the evaluator from the trusted benchmark
+files under `data/downloads/`. The evaluator does not trust labels embedded in
+prediction artifacts.
 
 Metrics:
 

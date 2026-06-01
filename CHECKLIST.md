@@ -20,3 +20,5 @@
 - [x] Remove generated logs/scaffolds from git tracking
 - [x] Revalidate trusted-target evaluator with full constraint metrics
 - [x] Complete final verification report
+- [x] Add EllipseFlow in-distribution method/evaluator path
+- [ ] Run EllipseFlow in-distribution GPU validation job

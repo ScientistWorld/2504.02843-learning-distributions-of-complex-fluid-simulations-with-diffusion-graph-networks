@@ -7,7 +7,8 @@ set -euo pipefail
 # - four pOnEllipse OOD test datasets: about 9 MB total
 # - pOnEllipse AOA test dataset: about 1 MB
 # - pOnEllipse training data: about 222 MB (included for reusable training)
-# Total disk use after unpack/clone: about 1.8 GB.
+# - uvpAroundEllipse in-distribution test data: about 254 MB
+# Total disk use after unpack/clone: about 2.1 GB.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -59,3 +60,5 @@ fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllips
   "data/downloads/pOnEllipseTrain.h5"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseTrain.npy" \
   "data/downloads/TimeEllipseTrain.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/uvpAroundEllipseInDist.h5" \
+  "data/downloads/uvpAroundEllipseInDist.h5"

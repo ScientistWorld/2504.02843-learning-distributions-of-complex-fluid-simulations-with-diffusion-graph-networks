@@ -29,6 +29,7 @@ DATASET_FILES = {
     "pOnEllipseThin": ("pOnEllipseThin.h5", "TimeEllipseThin.npy"),
     "pOnEllipseThick": ("pOnEllipseThick.h5", "TimeEllipseThick.npy"),
     "pOnEllipseAoA10": ("pOnEllipseAoA10.h5", "TimeEllipseAoA10.npy"),
+    "uvpAroundEllipseInDist": ("uvpAroundEllipseInDist.h5", "TimeEllipseInDist.npy"),
 }
 
 
@@ -50,10 +51,17 @@ def trusted_target_loader(manifest: dict):
             raw = np.asarray(h5_file["data"][system_idx], dtype=np.float32)
         n_nodes = int(np.sum(raw[:, 0] == raw[:, 0]))
         num_target_steps = int(times[system_idx])
-        target = raw[:n_nodes, 4 : 4 + num_target_steps]
-        return (2.0 * (target - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0).astype(
-            np.float32
-        )
+        if dataset.startswith("pOnEllipse"):
+            target = raw[:n_nodes, 4 : 4 + num_target_steps]
+            return (2.0 * (target - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0).astype(
+                np.float32
+            )
+        if dataset.startswith("uvpAroundEllipse"):
+            target = raw[:n_nodes, 4:].reshape(n_nodes, -1, 6)[:, :num_target_steps, :3]
+            center = np.array([0.0, 0.0, 0.0], dtype=np.float32)
+            scale = np.array([1.8, 1.8, 3.0], dtype=np.float32)
+            return ((target - center) / scale).astype(np.float32)
+        raise ValueError(f"Unsupported Ellipse-family dataset label: {dataset}")
 
     return load
 

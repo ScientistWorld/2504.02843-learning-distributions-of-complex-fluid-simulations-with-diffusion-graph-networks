@@ -36,4 +36,18 @@ for DATASET_NAME in indist lowre highre thin thick aoa; do
     scripts/evaluate.sh
 done
 
+if [ "${INCLUDE_ELLIPSEFLOW:-0}" = "1" ]; then
+  OUTPUT_DIR="checkpoints/ellipseflow_indist_pretrained" \
+  METHODS="$METHODS" \
+  NUM_SYSTEMS="${ELLIPSEFLOW_NUM_SYSTEMS:-3}" \
+  NUM_SAMPLES="${ELLIPSEFLOW_NUM_SAMPLES:-50}" \
+  DENOISING_STEPS="$DENOISING_STEPS" \
+  BATCH_SIZE="${ELLIPSEFLOW_BATCH_SIZE:-10}" \
+    scripts/method_ellipseflow.sh
+
+  PREDICTIONS_DIR="checkpoints/ellipseflow_indist_pretrained" \
+  MERGE_SCORES=1 \
+    scripts/evaluate.sh
+fi
+
 python validate.py --compare

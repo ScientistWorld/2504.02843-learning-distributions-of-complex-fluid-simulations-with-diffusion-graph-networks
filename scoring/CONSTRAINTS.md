@@ -3,6 +3,8 @@
 - Use the named `pOnEllipseInDist`, `pOnEllipseLowRe`, `pOnEllipseHighRe`,
   `pOnEllipseThin`, `pOnEllipseThick`, and `pOnEllipseAoA10` files and
   preprocessing ranges for the corresponding benchmark experiments.
+- Use the named `uvpAroundEllipseInDist` file and velocity-pressure
+  preprocessing ranges for the EllipseFlow in-distribution benchmark.
 - Do not evaluate by calling code in `method/`; write prediction artifacts and
   run `scripts/evaluate.sh`.
 - Direct comparisons to the reproduced reference methods should use the same

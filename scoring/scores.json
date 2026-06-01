@@ -1,5 +1,83 @@
 {
   "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "dgn": {
+          "sample_r2": 0.9950073997855187,
+          "w2_graph": 0.25659935348145935,
+          "param_count_M": 3.526914,
+          "num_denoising_steps": 50.0
+        },
+        "ldgn": {
+          "sample_r2": 0.9955557270526886,
+          "w2_graph": 0.254137522112558,
+          "param_count_M": 3.618077,
+          "num_denoising_steps": 50.0
+        },
+        "vanilla_gnn": {
+          "sample_r2": 0.9836419725418091,
+          "w2_graph": 0.9777679732936526,
+          "param_count_M": 3.527525,
+          "num_denoising_steps": 0.0
+        }
+      },
+      "_metadata": {
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
     "ellipse_lowre_distribution": {
       "results": {
         "dgn": {

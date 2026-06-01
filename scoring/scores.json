@@ -3,14 +3,20 @@
     "ellipse_indist_distribution": {
       "results": {
         "dgn": {
-          "sample_r2": 0.9961802735924721,
-          "w2_graph": 0.19760320117738905,
+          "sample_r2": 0.9956133860349655,
+          "w2_graph": 0.26090873440000484,
           "param_count_M": 3.526914,
-          "num_denoising_steps": 10.0
+          "num_denoising_steps": 50.0
+        },
+        "ldgn": {
+          "sample_r2": 0.9961633430421353,
+          "w2_graph": 0.23723802468533345,
+          "param_count_M": 3.618077,
+          "num_denoising_steps": 50.0
         },
         "vanilla_gnn": {
-          "sample_r2": 0.9959315657615662,
-          "w2_graph": 0.34425863518022154,
+          "sample_r2": 0.9871034979820251,
+          "w2_graph": 0.8844712119355934,
           "param_count_M": 3.527525,
           "num_denoising_steps": 0.0
         }
@@ -18,9 +24,13 @@
       "_metadata": {
         "dataset": "pOnEllipseInDist",
         "system_indices": [
-          0
+          0,
+          12,
+          24,
+          36,
+          49
         ],
-        "num_samples": 8
+        "num_samples": 80
       }
     }
   }

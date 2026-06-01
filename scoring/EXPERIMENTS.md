@@ -28,3 +28,9 @@ when the test ellipses are thinner than the training-domain geometries.
 
 This experiment checks whether the distributional predictor remains reliable
 when the test ellipses are thicker than the training-domain geometries.
+
+## ellipse_aoa_distribution
+
+This experiment checks whether generated pressure-field distributions remain
+reliable when the ellipse is rotated relative to the free-stream direction, a
+shift not present in the training-domain trajectories.

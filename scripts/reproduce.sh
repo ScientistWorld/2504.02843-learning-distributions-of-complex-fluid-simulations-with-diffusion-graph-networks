@@ -11,7 +11,7 @@ NUM_SAMPLES="${NUM_SAMPLES:-200}"
 DENOISING_STEPS="${DENOISING_STEPS:-50}"
 BATCH_SIZE="${BATCH_SIZE:-25}"
 
-for DATASET_NAME in indist lowre highre thin thick; do
+for DATASET_NAME in indist lowre highre thin thick aoa; do
   OUTPUT_DIR="checkpoints/ellipse_${DATASET_NAME}_pretrained" \
   DATASET="$DATASET_NAME" \
   METHODS="$METHODS" \

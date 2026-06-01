@@ -56,6 +56,12 @@ DATASETS = {
         "experiment": "ellipse_thick_distribution",
         "label": "pOnEllipseThick",
     },
+    "aoa": {
+        "data": "pOnEllipseAoA10.h5",
+        "time": "TimeEllipseAoA10.npy",
+        "experiment": "ellipse_aoa_distribution",
+        "label": "pOnEllipseAoA10",
+    },
 }
 
 

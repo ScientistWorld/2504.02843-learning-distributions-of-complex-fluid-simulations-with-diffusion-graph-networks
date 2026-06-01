@@ -42,11 +42,23 @@
   - deterministic GNN baseline: `sample_r2 = 0.9836`, `w2_graph = 0.9778`
 - The full run remains aligned with the paper's Tables 5 and 7 and confirms
   the central distribution-learning claim at the paper's reported sample count.
+- OOD job `d36a3ebb-06c` completed LOWRE, HIGHRE, THIN, and THICK with the
+  paper's 50-system/200-sample protocol.
+- Reproduced OOD `w2_graph` scores:
+  - LOWRE: DGN `0.2030`, LDGN `0.1847`, deterministic GNN `0.7025`
+  - HIGHRE: DGN `0.4219`, LDGN `0.4324`, deterministic GNN `1.3119`
+  - THIN: DGN `0.1599`, LDGN `0.1115`, deterministic GNN `0.3477`
+  - THICK: DGN `0.4954`, LDGN `0.5799`, deterministic GNN `2.1114`
+- These shifted-setting results reproduce the paper's core distributional
+  advantage beyond the minimum in-distribution setting. Current milestone is
+  `core_claim_plus`.
 
 ## What remains
 
-- Run the four Ellipse OOD protocols: LOWRE, HIGHRE, THIN, and THICK.
-- Compare OOD reproduced DGN/LDGN/baseline metrics with Tables 5 and 7.
+- Run the final Ellipse AOA protocol to cover the remaining Ellipse column in
+  Tables 5 and 7.
+- Broader paper coverage would require adding the EllipseFlow and Wing tasks,
+  which use different state fields, graph sizes, and evaluation metrics.
 
 ## Issues encountered
 
@@ -71,3 +83,5 @@
 - The first job uses released official checkpoints rather than retraining for
   5000 epochs. The method implementation and checkpoints are the paper authors'
   DGN4CFD release.
+- The submitted AOA job uses all 24 public AOA systems because that split is
+  smaller than the 50-system non-AOA test splits.

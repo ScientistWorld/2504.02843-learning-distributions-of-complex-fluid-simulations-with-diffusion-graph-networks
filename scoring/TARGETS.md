@@ -76,3 +76,18 @@ Secondary targets and constraints:
 - Maximize `sample_r2`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
+
+## ellipse_aoa_distribution
+
+Optimize generated pressure-field distributions on the 10-degree angle-of-attack
+Ellipse benchmark.
+
+Primary target:
+
+- Minimize `w2_graph`.
+
+Secondary targets and constraints:
+
+- Maximize `sample_r2`.
+- Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
+  with the in-distribution setting.

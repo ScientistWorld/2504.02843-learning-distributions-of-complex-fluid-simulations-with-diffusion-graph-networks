@@ -1,6 +1,8 @@
 # Evaluation
 
 The evaluator reads artifacts in `checkpoints/ellipse_pretrained/` by default.
+Runs may also point `PREDICTIONS_DIR` at split-specific directories such as
+`checkpoints/ellipse_lowre_pretrained/` or `checkpoints/ellipse_aoa_pretrained/`.
 Each `.npz` artifact contains:
 
 - `prediction`: generated pressure samples with shape `(nodes, samples, fields)`.
@@ -20,4 +22,5 @@ Metrics:
 - `num_denoising_steps`: reverse diffusion steps used at sampling time, included
   as an inference-effort constraint.
 
-Run `scripts/evaluate.sh` to write `scoring/scores.json`.
+Run `scripts/evaluate.sh` to write `scoring/scores.json`. Set
+`MERGE_SCORES=1` when adding another split to an existing scores file.

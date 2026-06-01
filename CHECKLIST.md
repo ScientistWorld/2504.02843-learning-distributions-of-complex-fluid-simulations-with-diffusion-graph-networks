@@ -12,5 +12,6 @@
 - [x] Reach `method_runs`
 - [x] Run enough samples/systems to support `core_claim`
 - [x] Run full Ellipse in-distribution 50-system/200-sample protocol
-- [ ] Run OOD Ellipse LOWRE/HIGHRE/THIN/THICK protocols
-- [ ] Reach `core_claim_plus`
+- [x] Run OOD Ellipse LOWRE/HIGHRE/THIN/THICK protocols
+- [x] Reach `core_claim_plus`
+- [ ] Run OOD Ellipse AOA protocol

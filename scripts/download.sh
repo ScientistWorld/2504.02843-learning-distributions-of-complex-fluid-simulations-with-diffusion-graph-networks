@@ -5,6 +5,7 @@ set -euo pipefail
 # - upstream code + released checkpoints: about 1.5 GB
 # - pOnEllipse in-distribution test data: about 2 MB
 # - four pOnEllipse OOD test datasets: about 9 MB total
+# - pOnEllipse AOA test dataset: about 1 MB
 # - pOnEllipse training data: about 222 MB (included for reusable training)
 # Total disk use after unpack/clone: about 1.8 GB.
 
@@ -46,6 +47,10 @@ fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllips
   "data/downloads/pOnEllipseThick.h5"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseThick.npy" \
   "data/downloads/TimeEllipseThick.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseAoA10.h5" \
+  "data/downloads/pOnEllipseAoA10.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseAoA10.npy" \
+  "data/downloads/TimeEllipseAoA10.npy"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseTrain.h5" \
   "data/downloads/pOnEllipseTrain.h5"
 fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseTrain.npy" \

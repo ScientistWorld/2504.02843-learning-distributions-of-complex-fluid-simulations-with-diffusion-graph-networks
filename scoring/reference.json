@@ -2,7 +2,7 @@
   "experiments": {
     "ellipse_indist_distribution": {
       "description": "pOnEllipse in-distribution pressure-field distribution learning from 10 observed trajectory states. Reference values are from the paper's Ellipse INDIST columns in Tables 5 and 7, with parameter counts from Table 1.",
-      "weight": 0.4,
+      "weight": 0.35,
       "primary_metric": "w2_graph",
       "metrics": {
         "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
@@ -18,7 +18,7 @@
     },
     "ellipse_lowre_distribution": {
       "description": "pOnEllipse lower-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse LOWRE columns in Tables 5 and 7.",
-      "weight": 0.15,
+      "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
         "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
@@ -34,7 +34,7 @@
     },
     "ellipse_highre_distribution": {
       "description": "pOnEllipse higher-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse HIGHRE columns in Tables 5 and 7.",
-      "weight": 0.15,
+      "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
         "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
@@ -50,7 +50,7 @@
     },
     "ellipse_thin_distribution": {
       "description": "pOnEllipse thinner-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THIN columns in Tables 5 and 7.",
-      "weight": 0.15,
+      "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
         "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
@@ -66,7 +66,7 @@
     },
     "ellipse_thick_distribution": {
       "description": "pOnEllipse thicker-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THICK columns in Tables 5 and 7.",
-      "weight": 0.15,
+      "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
         "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
@@ -78,6 +78,22 @@
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.964, "w2_graph": 2.15, "param_count_M": 3.51, "num_denoising_steps": 0},
         "dgn": {"type": "proposed", "sample_r2": 0.992, "w2_graph": 0.56, "param_count_M": 3.51, "num_denoising_steps": 50},
         "ldgn": {"type": "proposed", "sample_r2": 0.991, "w2_graph": 0.57, "param_count_M": 3.52, "num_denoising_steps": 50}
+      }
+    },
+    "ellipse_aoa_distribution": {
+      "description": "pOnEllipse 10-degree angle-of-attack OOD pressure-field distribution learning. Reference values are from the paper's Ellipse AOA columns in Tables 5 and 7.",
+      "weight": 0.13,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+      },
+      "results": {
+        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.948, "w2_graph": 1.31, "param_count_M": 3.51, "num_denoising_steps": 0},
+        "dgn": {"type": "proposed", "sample_r2": 0.968, "w2_graph": 0.58, "param_count_M": 3.51, "num_denoising_steps": 50},
+        "ldgn": {"type": "proposed", "sample_r2": 0.966, "w2_graph": 0.59, "param_count_M": 3.52, "num_denoising_steps": 50}
       }
     }
   }

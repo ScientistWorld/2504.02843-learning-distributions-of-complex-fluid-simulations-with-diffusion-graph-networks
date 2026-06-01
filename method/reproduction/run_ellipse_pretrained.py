@@ -62,7 +62,11 @@ def load_model(name: str, checkpoint_dir: Path, device: torch.device):
     if name == "dgn":
         return dgn.nn.DiffusionGraphNet(checkpoint=checkpoint, device=device)
     if name == "ldgn":
-        return dgn.nn.LatentDiffusionGraphNet(checkpoint=checkpoint, device=device)
+        return dgn.nn.LatentDiffusionGraphNet(
+            autoencoder_checkpoint=str(checkpoint_dir / "ae-nt10.chk"),
+            checkpoint=checkpoint,
+            device=device,
+        )
     if name == "vanilla_gnn":
         return dgn.nn.VanillaGnn(checkpoint=checkpoint, device=device)
     raise ValueError(f"Unsupported method: {name}")

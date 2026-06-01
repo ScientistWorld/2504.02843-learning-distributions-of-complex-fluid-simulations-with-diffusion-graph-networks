@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Run the core Ellipse reproduction on 5 held-out systems with 80 samples, 50 denoising steps, and DGN/LDGN plus deterministic GNN baseline."
+notes: "Retry the core Ellipse reproduction after fixing LDGN autoencoder checkpoint loading."

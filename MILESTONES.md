@@ -18,3 +18,7 @@
 - Smoke job `aaaed16e-b69` completed with exit code 0.
 - DGN and deterministic GNN artifacts were generated and scored by `scripts/evaluate.sh`.
 - Validation with `python validate.py --compare` passed.
+
+### [2026-06-01 05:17] - method_runs
+- Core job `33ab7422-25c` failed while loading LDGN because the wrapper did not pass `ae-nt10.chk`.
+- Fixed LDGN checkpoint loading to match the official inference notebook.

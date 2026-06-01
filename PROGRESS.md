@@ -40,6 +40,10 @@
 - Audit found that stale `.npz` artifacts could remain if scripts were run in
   different orders. The method wrapper now cleans its output directory unless
   `--append` is requested.
+- Core job `33ab7422-25c` completed DGN sampling for five systems but failed
+  before evaluation because LDGN loading omitted the required `ae-nt10.chk`
+  autoencoder checkpoint. The wrapper now passes that checkpoint exactly as the
+  paper authors' inference notebook does.
 
 ## Deviations from Paper
 

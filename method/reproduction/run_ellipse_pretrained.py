@@ -89,6 +89,7 @@ def main() -> None:
     parser.add_argument("--denoising-steps", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--append", action="store_true", help="Keep existing artifacts in the output directory.")
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
@@ -113,6 +114,12 @@ def main() -> None:
     steps = dgn.nn.diffusion.DiffusionStepsGenerator("linear", 1000)(args.denoising_steps)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if not args.append:
+        for stale_artifact in args.output_dir.glob("*_system*.npz"):
+            stale_artifact.unlink()
+        stale_manifest = args.output_dir / "manifest.json"
+        if stale_manifest.exists():
+            stale_manifest.unlink()
     metadata = {
         "experiment": "ellipse_indist_distribution",
         "dataset": "pOnEllipseInDist",

@@ -8,3 +8,8 @@
 - Read the paper and identified the core Ellipse pressure-distribution benchmark.
 - Located the official `tum-pbs/dgn4cfd` code release, released checkpoints, and Hugging Face Ellipse data.
 - Integrated a first method/evaluation pipeline for a smoke job, but no compute job has completed yet.
+
+### [2026-06-01 05:04] - none
+- Audited `method/` and confirmed the wrapper runs the paper authors' DGN/LDGN code rather than a surrogate.
+- Audited `eval/` and confirmed it reads saved prediction artifacts without importing from `method/`.
+- Fixed output cleanup so stale artifacts cannot leak into later scores.

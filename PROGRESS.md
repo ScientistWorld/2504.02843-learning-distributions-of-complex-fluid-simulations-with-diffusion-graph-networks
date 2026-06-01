@@ -31,6 +31,9 @@ No compute job has completed yet. Current milestone remains `none`.
   ignored by the root repository and fetched by `scripts/download.sh`.
 - Login-node Python lacks scientific dependencies such as `h5py`; all actual
   execution is deferred to the compute container.
+- Audit found that stale `.npz` artifacts could remain if scripts were run in
+  different orders. The method wrapper now cleans its output directory unless
+  `--append` is requested.
 
 ## Deviations from Paper
 

@@ -1,17 +1,15 @@
-# Problem Definition
+# Problem
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Learn the distribution of steady fluid simulation states on irregular mesh
+graphs when only a short prefix of each training trajectory is available.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The first benchmark in this workspace is `pOnEllipse`: surface pressure on a
+2D ellipse for different Reynolds numbers and ellipse heights. Each simulation
+is represented as a graph whose nodes are boundary mesh points and whose target
+is the pressure field over many time states. A valid solution receives the mesh
+geometry and conditioning variables and must generate pressure-field samples
+that match the full equilibrium distribution of held-out simulations.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+The problem definition is method-agnostic. Future methods may use any model
+family that consumes the same local files and writes the prediction artifact
+format expected by `scripts/evaluate.sh`.

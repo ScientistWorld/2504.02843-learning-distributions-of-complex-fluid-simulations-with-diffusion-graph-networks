@@ -1,30 +1,35 @@
-#!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+# Estimated download size for the core Ellipse reproduction:
+# - upstream code + released checkpoints: about 1.5 GB
+# - pOnEllipse in-distribution test data: about 2 MB
+# - pOnEllipse training data: about 222 MB (included for reusable training)
+# Total disk use after unpack/clone: about 1.8 GB.
 
-cd "$(dirname "$0")"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads method
+
+if [ ! -d method/dgn4cfd ]; then
+  git clone --depth 1 https://github.com/tum-pbs/dgn4cfd.git method/dgn4cfd
+fi
+
+fetch() {
+  local url="$1"
+  local dst="$2"
+  if [ ! -e "$dst" ]; then
+    wget -c -O "$dst.tmp" "$url"
+    mv "$dst.tmp" "$dst"
+  fi
+}
+
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseInDist.h5" \
+  "data/downloads/pOnEllipseInDist.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseInDist.npy" \
+  "data/downloads/TimeEllipseInDist.npy"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/pOnEllipseTrain.h5" \
+  "data/downloads/pOnEllipseTrain.h5"
+fetch "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/TimeEllipseTrain.npy" \
+  "data/downloads/TimeEllipseTrain.npy"

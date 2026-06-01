@@ -1,15 +1,23 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The evaluator reads artifacts in `checkpoints/ellipse_pretrained/` by default.
+Each `.npz` artifact contains:
 
-## Metrics
+- `prediction`: generated pressure samples with shape `(nodes, samples, fields)`.
+- `target`: held-out trajectory states with shape `(nodes, timesteps, fields)`.
+- `method`: method name matching `scoring/reference.json`.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Metrics:
 
-## Baselines and Targets
+- `sample_r2`: for each generated sample, the best coefficient of
+  determination against any true held-out state, then averaged. Higher is
+  better.
+- `w2_graph`: graph-wise Wasserstein-2 distance between the generated sample
+  distribution and the true trajectory-state distribution. Lower is better and
+  is the primary distributional metric.
+- `param_count_M`: trainable parameter count in millions, included as a
+  resource constraint.
+- `num_denoising_steps`: reverse diffusion steps used at sampling time, included
+  as an inference-effort constraint.
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/evaluate.sh` to write `scoring/scores.json`.

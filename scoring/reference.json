@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "description": "pOnEllipse in-distribution pressure-field distribution learning from 10 observed trajectory states. Reference values are from the paper's Ellipse INDIST columns in Tables 5 and 7, with parameter counts from Table 1.",
+      "weight": 1.0,
+      "primary_metric": "w2_graph",
+      "metrics": {
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.6
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "num_denoising_steps": {
+          "higher_is_better": false,
+          "coefficient": -0.02
+        }
+      },
+      "results": {
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.984,
+          "w2_graph": 0.96,
+          "param_count_M": 3.51,
+          "num_denoising_steps": 0
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.994,
+          "w2_graph": 0.29,
+          "param_count_M": 3.51,
+          "num_denoising_steps": 50
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.995,
+          "w2_graph": 0.23,
+          "param_count_M": 3.52,
+          "num_denoising_steps": 50
+        }
+      }
+    }
+  }
+}

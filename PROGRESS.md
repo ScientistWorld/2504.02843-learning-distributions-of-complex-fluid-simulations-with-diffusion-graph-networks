@@ -1,37 +1,42 @@
 # Progress
 
-## What Works
+## What works
 
-<!-- What has been successfully reproduced so far. -->
+- The official DGN4CFD repository is present locally under `method/dgn4cfd`
+  and `scripts/download.sh` can repopulate it.
+- Core in-distribution Ellipse data files needed for the first smoke job are in
+  `data/downloads/`.
+- `method/reproduction/run_ellipse_pretrained.py` loads the paper's released
+  DGN and deterministic GNN checkpoints and writes method-neutral `.npz`
+  prediction artifacts.
+- `eval/evaluate_ellipse.py` computes sample `R^2` and graph-wise
+  Wasserstein-2 from artifacts without importing from `method/`.
+- `scoring/reference.json` validates.
 
-## Results
+## Results achieved
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. Current milestone remains `none`.
 
-## Remaining
+## What remains
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job to verify container dependencies, checkpoint loading,
+  sampling, evaluation, and `scores.json` generation.
+- If the smoke job succeeds, increase samples/systems toward the paper protocol
+  and include LDGN.
+- Compare reproduced DGN and baseline metrics with Tables 5 and 7.
 
-## Issues
+## Issues encountered
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The upstream repository is large and includes released checkpoints, so it is
+  ignored by the root repository and fetched by `scripts/download.sh`.
+- Login-node Python lacks scientific dependencies such as `h5py`; all actual
+  execution is deferred to the compute container.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The first submitted job uses one held-out Ellipse system, eight generated
+  samples, and ten denoising steps as a smoke test. The paper reports 50
+  denoising steps and 200 samples over the full held-out sets.
+- The first job uses released official checkpoints rather than retraining for
+  5000 epochs. The method implementation and checkpoints are the paper authors'
+  DGN4CFD release.

@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU container validation: regenerate Ellipse scores from trusted downloaded targets, include mean_r2/std_mae constraint metrics, and rerun compare checks."
+notes: "Final verification passed; workspace is ready as an Ellipse distribution-learning research gym."

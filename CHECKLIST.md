@@ -18,4 +18,5 @@
 - [x] Reach `secondary_claims`
 - [x] Revalidate standalone evaluator after continuation audit
 - [x] Remove generated logs/scaffolds from git tracking
-- [ ] Revalidate trusted-target evaluator with full constraint metrics
+- [x] Revalidate trusted-target evaluator with full constraint metrics
+- [x] Complete final verification report

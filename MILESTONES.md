@@ -4,6 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-01 07:27] - secondary_claims
+- Final verification completed.
+- Confirmed `scripts/download.sh` URLs resolve, committed code has no
+  `shared/` dependencies, and `eval/`/`data/` do not import from `method/`.
+- Tightened method-agnostic documentation and ensured `scores.json` includes
+  the distribution-statistics constraint metrics used by the scoring rubric.
+
 ### [2026-06-01 07:23] - secondary_claims
 - Audited packaged scoring and fixed evaluator trust boundaries: standalone
   evaluation now loads labels from downloaded benchmark data instead of method

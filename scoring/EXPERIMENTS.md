@@ -4,8 +4,9 @@
 
 This experiment checks whether generated pressure fields for held-out Ellipse
 simulations match the full distribution of simulated equilibrium states. It
-compares a deterministic GNN baseline against distribution-generating methods
-using both best-sample accuracy and graph-wise Wasserstein distance.
+compares deterministic single-field prediction against sample-generating
+methods using best-sample accuracy, distribution distance, ensemble-mean
+accuracy, and ensemble-spread error.
 
 ## ellipse_lowre_distribution
 

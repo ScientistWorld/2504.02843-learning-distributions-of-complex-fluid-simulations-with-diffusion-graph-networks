@@ -12,10 +12,12 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
-- Keep `param_count_M` at or below the paper-scale DGN/LDGN models unless the
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
+- Keep `param_count_M` at or below the paper-scale reproduced models unless the
   change is explicitly reported as a resource-scaled variant.
 - Keep `num_denoising_steps` fixed when making direct comparisons to the
-  reference DGN result.
+  paper's reference setting.
 
 ## ellipse_lowre_distribution
 
@@ -29,6 +31,8 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
 
@@ -44,6 +48,8 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
 
@@ -59,6 +65,8 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
 
@@ -74,6 +82,8 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.
 
@@ -89,5 +99,7 @@ Primary target:
 Secondary targets and constraints:
 
 - Maximize `sample_r2`.
+- Maximize `mean_r2`.
+- Minimize `std_mae`.
 - Keep `param_count_M` and `num_denoising_steps` reported for direct comparison
   with the in-distribution setting.

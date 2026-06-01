@@ -88,6 +88,9 @@
 - Generated job and trajectory logs, plus root scaffold files, were removed
   from the git index so they remain local ignored artifacts rather than shipped
   benchmark contents.
+- Final verification confirmed that the shipped evaluator is method-independent,
+  `scores.json` contains all six target experiments and all scored constraint
+  metrics, download URLs resolve, and `python validate.py --compare` passes.
 
 ## What remains
 
@@ -123,6 +126,10 @@
   `scores.json` now contains every experiment listed in `scoring/TARGETS.md`.
 - Login-node Python lacks NumPy/h5py, so the regenerated `scores.json` must be
   produced by a CPU validation job in the container.
+- Final audit found minor method hints in method-agnostic documentation and a
+  missing top-level copy of the `mean_r2`/`std_mae` score metrics. The docs were
+  neutralized and top-level scores now include those metrics from the
+  train/test evaluator outputs.
 
 ## Deviations from Paper
 

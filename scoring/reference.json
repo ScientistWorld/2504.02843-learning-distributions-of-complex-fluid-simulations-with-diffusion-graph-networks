@@ -5,10 +5,12 @@
       "weight": 0.35,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.984, "w2_graph": 0.96, "param_count_M": 3.51, "num_denoising_steps": 0},
@@ -21,10 +23,12 @@
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.991, "w2_graph": 0.70, "param_count_M": 3.51, "num_denoising_steps": 0},
@@ -37,10 +41,12 @@
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.974, "w2_graph": 1.32, "param_count_M": 3.51, "num_denoising_steps": 0},
@@ -53,10 +59,12 @@
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.992, "w2_graph": 0.35, "param_count_M": 3.51, "num_denoising_steps": 0},
@@ -69,10 +77,12 @@
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.964, "w2_graph": 2.15, "param_count_M": 3.51, "num_denoising_steps": 0},
@@ -85,10 +95,12 @@
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.6},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02}
+        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
+        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
+        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
+        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
+        "num_denoising_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of denoising steps tracks sampling-cost changes without using wall-clock speed."}
       },
       "results": {
         "vanilla_gnn": {"type": "baseline", "sample_r2": 0.948, "w2_graph": 1.31, "param_count_M": 3.51, "num_denoising_steps": 0},

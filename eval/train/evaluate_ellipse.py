@@ -9,12 +9,24 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import h5py
 import numpy as np
 from ot import dist, emd2
 
 
 SLICE_NAME = "train"
 SYSTEM_PARITY = 0
+DATA_DIR = Path("data/downloads")
+TARGET_SCALE_MIN = -1.05
+TARGET_SCALE_MAX = 0.84
+DATASET_FILES = {
+    "pOnEllipseInDist": ("pOnEllipseInDist.h5", "TimeEllipseInDist.npy"),
+    "pOnEllipseLowRe": ("pOnEllipseLowRe.h5", "TimeEllipseLowRe.npy"),
+    "pOnEllipseHighRe": ("pOnEllipseHighRe.h5", "TimeEllipseHighRe.npy"),
+    "pOnEllipseThin": ("pOnEllipseThin.h5", "TimeEllipseThin.npy"),
+    "pOnEllipseThick": ("pOnEllipseThick.h5", "TimeEllipseThick.npy"),
+    "pOnEllipseAoA10": ("pOnEllipseAoA10.h5", "TimeEllipseAoA10.npy"),
+}
 
 
 def r2_accuracy(pred: np.ndarray, target: np.ndarray) -> float:
@@ -49,6 +61,22 @@ def graph_w2_distance(prediction: np.ndarray, target: np.ndarray) -> float:
     return float(np.sqrt(emd2([], [], cost_matrix)))
 
 
+def ensemble_mean_r2(prediction: np.ndarray, target: np.ndarray) -> float:
+    if prediction.ndim == 2:
+        prediction = prediction[:, :, None]
+    if target.ndim == 2:
+        target = target[:, :, None]
+    return r2_accuracy(prediction.mean(axis=1), target.mean(axis=1))
+
+
+def ensemble_std_mae(prediction: np.ndarray, target: np.ndarray) -> float:
+    if prediction.ndim == 2:
+        prediction = prediction[:, :, None]
+    if target.ndim == 2:
+        target = target[:, :, None]
+    return float(np.mean(np.abs(prediction.std(axis=1) - target.std(axis=1))))
+
+
 def system_index(path: Path) -> int:
     match = re.search(r"_system(\d+)\.npz$", path.name)
     if match is None:
@@ -73,6 +101,32 @@ def denoising_steps_for(method: str, manifest: dict) -> float:
     return 0.0
 
 
+def trusted_target_loader(manifest: dict):
+    dataset = manifest.get("dataset")
+    if dataset not in DATASET_FILES:
+        raise ValueError(f"Unsupported Ellipse dataset label in manifest: {dataset}")
+    data_name, time_name = DATASET_FILES[dataset]
+    data_path = DATA_DIR / data_name
+    time_path = DATA_DIR / time_name
+    if not data_path.exists() or not time_path.exists():
+        raise FileNotFoundError(
+            f"Missing trusted target data for {dataset}; run scripts/download.sh before evaluating."
+        )
+    times = np.load(time_path)
+
+    def load(system_idx: int) -> np.ndarray:
+        with h5py.File(data_path, "r") as h5_file:
+            raw = np.asarray(h5_file["data"][system_idx], dtype=np.float32)
+        n_nodes = int(np.sum(raw[:, 0] == raw[:, 0]))
+        num_target_steps = int(times[system_idx])
+        target = raw[:n_nodes, 4 : 4 + num_target_steps]
+        return (2.0 * (target - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0).astype(
+            np.float32
+        )
+
+    return load
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions-dir", type=Path, default=Path("checkpoints/ellipse_pretrained"))
@@ -90,14 +144,23 @@ def main() -> None:
     if not artifacts:
         raise FileNotFoundError(f"No {SLICE_NAME} slice prediction artifacts found in {args.predictions_dir}")
 
-    per_method = defaultdict(lambda: {"sample_r2": [], "w2_graph": [], "system_indices": []})
+    load_target = trusted_target_loader(manifest)
+    per_method = defaultdict(
+        lambda: {"sample_r2": [], "w2_graph": [], "mean_r2": [], "std_mae": [], "system_indices": []}
+    )
     for artifact in artifacts:
         with np.load(artifact, allow_pickle=False) as data:
             method = str(data["method"])
             prediction = data["prediction"]
-            target = data["target"]
+        target = load_target(system_index(artifact))
+        if prediction.shape[0] != target.shape[0]:
+            raise ValueError(
+                f"{artifact} has {prediction.shape[0]} prediction nodes but trusted target has {target.shape[0]}."
+            )
         per_method[method]["sample_r2"].extend(samples_r2_accuracy(prediction, target))
         per_method[method]["w2_graph"].append(graph_w2_distance(prediction, target))
+        per_method[method]["mean_r2"].append(ensemble_mean_r2(prediction, target))
+        per_method[method]["std_mae"].append(ensemble_std_mae(prediction, target))
         per_method[method]["system_indices"].append(system_index(artifact))
 
     results = {}
@@ -106,6 +169,8 @@ def main() -> None:
         results[method] = {
             "sample_r2": float(np.mean(values["sample_r2"])),
             "w2_graph": float(np.mean(values["w2_graph"])),
+            "mean_r2": float(np.mean(values["mean_r2"])),
+            "std_mae": float(np.mean(values["std_mae"])),
             "param_count_M": float(method_meta.get("param_count_M", np.nan)),
             "num_denoising_steps": denoising_steps_for(method, manifest),
         }

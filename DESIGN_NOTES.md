@@ -12,3 +12,11 @@ Runtime concerns for the runner iteration:
 - The trusted-target reconstruction mirrors the paper wrapper's pOnEllipse target extraction and `ScaleAttr("target", vmin=-1.05, vmax=0.84)` scaling. The runner should verify one artifact against the previous embedded target to catch any dataset-format mismatch.
 - `std_mae` may be near zero or small in magnitude relative to `w2_graph`; after running, inspect scale and adjust only if it is numerically drowned out.
 - Test still uses the same even/odd system-index split style as train. This is a reasonable held-out split across all IID and OOD Ellipse experiment families, but it is not an additional domain shift beyond the paper's existing OOD experiment set.
+
+Runner audit after job `99421073-2cc`:
+
+- The CPU post-hoc evaluation completed successfully in the container and wrote `scoring/scores_train.json` and `scoring/scores_test.json`.
+- Both files contain all six reference experiments with identical method sets (`dgn`, `ldgn`, `vanilla_gnn`) and no null or missing metric values.
+- Train and test use distinct even/odd system-index slices. The existing method's primary `w2_graph` ratios are close across slices rather than byte-identical: DGN ranges from 0.98x to 1.06x, LDGN from 1.00x to 1.11x, and the deterministic baseline from 0.87x to 1.16x.
+- The added `std_mae` metric is small for DGN/LDGN but not numerically useless: the baseline is consistently much worse, so it catches collapsed or under-dispersed distributions without dominating `w2_graph`.
+- No scorer uses wall-clock speed or agreement-to-paper values; constraint metrics remain machine-independent parameter count and denoising-step count.

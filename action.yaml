@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved Ellipse checkpoints to populate scores_train/test."
+notes: "Even/odd held-out system split; 36 train metrics and 36 test metrics across six Ellipse experiments; train/test w2 gaps are small but non-identical with no missing scores or nulls."

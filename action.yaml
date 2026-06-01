@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Even/odd held-out system split; 36 train metrics and 36 test metrics across six Ellipse experiments; train/test w2 gaps are small but non-identical with no missing scores or nulls."
+milestone: secondary_claims
+notes: "Official DGN/LDGN Ellipse artifacts reproduce the central distribution-learning claim: best diffusion w2_graph beats the deterministic GNN baseline with sample_r2 > 0.95 across all six packaged settings; train/test split scores are complete and non-identical."

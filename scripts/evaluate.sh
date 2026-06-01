@@ -36,10 +36,6 @@ for split in indist lowre highre thin thick aoa; do
   fi
 done
 
-if [ -f checkpoints/ellipseflow_indist_pretrained/manifest.json ]; then
-  dirs+=(checkpoints/ellipseflow_indist_pretrained)
-fi
-
 if [ "${#dirs[@]}" -eq 0 ] && [ -f checkpoints/ellipse_pretrained/manifest.json ]; then
   dirs+=(checkpoints/ellipse_pretrained)
 fi

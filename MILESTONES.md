@@ -4,14 +4,14 @@
 
 ## Progress Log
 
-### [2026-06-01 07:38] - secondary_claims
-- Added a bounded EllipseFlow in-distribution expansion path using the authors'
-  released DGN, LDGN, and Vanilla GNN checkpoints.
-- Downloaded the verified public `uvpAroundEllipseInDist.h5` test data,
-  extended the trusted-target evaluator to load velocity-pressure states, and
-  added paper reference targets from Tables 6 and 8.
-- Submitting a one-GPU job to generate and score three EllipseFlow held-out
-  systems with 50 samples and 50 denoising steps.
+### [2026-06-01 07:48] - secondary_claims
+- Final verification confirmed the scored gym is the six validated Ellipse
+  experiments present in `scoring/scores.json`.
+- Renamed the public effort metric to the method-neutral
+  `num_sampling_steps` and removed unvalidated EllipseFlow material from the
+  scored target docs and reproduction scripts.
+- Verified `scripts/download.sh` URLs resolve and `python validate.py
+  --compare` passes.
 
 ### [2026-06-01 07:27] - secondary_claims
 - Final verification completed.

@@ -171,6 +171,7 @@ def main() -> None:
         "dataset": dataset_cfg["label"],
         "system_indices": indices,
         "num_samples": args.num_samples,
+        "sampling_steps": args.denoising_steps,
         "denoising_steps": args.denoising_steps,
         "methods": {},
     }

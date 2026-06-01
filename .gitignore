@@ -206,6 +206,7 @@ htmlcov/
 __pycache__/
 *.pyc
 *.pyo
+core.*
 
 # Build artifacts
 *.o

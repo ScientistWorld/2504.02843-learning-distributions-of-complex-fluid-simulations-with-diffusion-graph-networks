@@ -3,7 +3,7 @@
 The evaluator reads artifacts in `checkpoints/ellipse_pretrained/` by default.
 Runs may also point `PREDICTIONS_DIR` at split-specific directories such as
 `checkpoints/ellipse_lowre_pretrained/`, `checkpoints/ellipse_aoa_pretrained/`,
-or `checkpoints/ellipseflow_indist_pretrained/`.
+or another directory with the same artifact format.
 Each `.npz` artifact contains:
 
 - `prediction`: generated state samples with shape `(nodes, samples, fields)`.
@@ -29,7 +29,7 @@ Metrics:
   deviation and the true trajectory standard deviation. Lower is better.
 - `param_count_M`: trainable parameter count in millions, included as a
   resource constraint.
-- `num_denoising_steps`: reported iterative sampling steps used at inference
+- `num_sampling_steps`: reported iterative sampling steps used at inference
   time, included as an effort constraint. Non-iterative methods should report
   `0`.
 

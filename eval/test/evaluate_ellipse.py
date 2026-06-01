@@ -92,12 +92,12 @@ def slice_artifacts(predictions_dir: Path) -> list[Path]:
     ]
 
 
-def denoising_steps_for(method: str, manifest: dict) -> float:
+def sampling_steps_for(method: str, manifest: dict) -> float:
     method_meta = manifest.get("methods", {}).get(method, {})
-    if "num_denoising_steps" in method_meta:
-        return float(method_meta["num_denoising_steps"])
+    if "num_sampling_steps" in method_meta:
+        return float(method_meta["num_sampling_steps"])
     if method in {"dgn", "ldgn"}:
-        return float(manifest.get("denoising_steps", 0))
+        return float(manifest.get("sampling_steps", manifest.get("denoising_steps", 0)))
     return 0.0
 
 
@@ -203,7 +203,7 @@ def main() -> None:
             "mean_r2": float(np.mean(values["mean_r2"])),
             "std_mae": float(np.mean(values["std_mae"])),
             "param_count_M": float(method_meta.get("param_count_M", np.nan)),
-            "num_denoising_steps": denoising_steps_for(method, manifest),
+            "num_sampling_steps": sampling_steps_for(method, manifest),
         }
 
     if args.merge_existing and args.scores.exists():

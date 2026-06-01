@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run EllipseFlow in-distribution extension: generate DGN/LDGN/Vanilla artifacts for 3 systems with 50 samples and evaluate against trusted targets."
+notes: "Final verification passed; six-experiment Ellipse gym is clean, validated, and ready."

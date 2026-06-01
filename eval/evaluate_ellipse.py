@@ -29,7 +29,6 @@ DATASET_FILES = {
     "pOnEllipseThin": ("pOnEllipseThin.h5", "TimeEllipseThin.npy"),
     "pOnEllipseThick": ("pOnEllipseThick.h5", "TimeEllipseThick.npy"),
     "pOnEllipseAoA10": ("pOnEllipseAoA10.h5", "TimeEllipseAoA10.npy"),
-    "uvpAroundEllipseInDist": ("uvpAroundEllipseInDist.h5", "TimeEllipseInDist.npy"),
 }
 
 
@@ -56,11 +55,6 @@ def trusted_target_loader(manifest: dict):
             return (2.0 * (target - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0).astype(
                 np.float32
             )
-        if dataset.startswith("uvpAroundEllipse"):
-            target = raw[:n_nodes, 4:].reshape(n_nodes, -1, 6)[:, :num_target_steps, :3]
-            center = np.array([0.0, 0.0, 0.0], dtype=np.float32)
-            scale = np.array([1.8, 1.8, 3.0], dtype=np.float32)
-            return ((target - center) / scale).astype(np.float32)
         raise ValueError(f"Unsupported Ellipse-family dataset label: {dataset}")
 
     return load
@@ -107,9 +101,9 @@ def main() -> None:
             "param_count_M": float(method_meta.get("param_count_M", np.nan)),
         }
         if method in {"dgn", "ldgn"}:
-            entry["num_denoising_steps"] = float(manifest.get("denoising_steps", 0))
+            entry["num_sampling_steps"] = float(manifest.get("sampling_steps", manifest.get("denoising_steps", 0)))
         else:
-            entry["num_denoising_steps"] = 0.0
+            entry["num_sampling_steps"] = 0.0
         results[method] = entry
 
     experiment_name = manifest.get("experiment", "ellipse_indist_distribution")

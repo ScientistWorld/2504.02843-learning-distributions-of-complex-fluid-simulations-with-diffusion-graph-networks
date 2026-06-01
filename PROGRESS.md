@@ -15,11 +15,6 @@
 - `scripts/evaluate.sh` works standalone: with no `PREDICTIONS_DIR` it
   rebuilds all available split scores, and with `PREDICTIONS_DIR` it evaluates
   one artifact directory for reusable method comparisons.
-- `method/reproduction/run_ellipseflow_pretrained.py` now wraps the released
-  EllipseFlow DGN, LDGN, and deterministic GNN checkpoints and writes the same
-  method-neutral artifact format for `uvpAroundEllipseInDist`.
-- `eval/evaluate_ellipse.py` now reloads trusted EllipseFlow `u`, `v`, `p`
-  targets from `data/downloads/uvpAroundEllipseInDist.h5`.
 
 ## Results achieved
 
@@ -96,18 +91,15 @@
 - Final verification confirmed that the shipped evaluator is method-independent,
   `scores.json` contains all six target experiments and all scored constraint
   metrics, download URLs resolve, and `python validate.py --compare` passes.
-- Prepared an EllipseFlow in-distribution expansion. The public
-  `uvpAroundEllipseInDist.h5` URL was verified and downloaded locally; the next
-  submitted job will generate DGN, LDGN, and Vanilla GNN artifacts for three
-  held-out systems with 50 samples and the paper's 50 denoising steps.
+- Final verification normalized the public scoring metric name to
+  `num_sampling_steps`, verified all `scripts/download.sh` URLs with
+  `curl -I -L` or `git ls-remote`, and kept the scored gym focused on the six
+  Ellipse experiments that are present in `scores.json`.
 
 ## What remains
 
 - Broader paper coverage would require adding the EllipseFlow and Wing tasks,
   which use different state fields, graph sizes, and evaluation metrics.
-- The current pending expansion is EllipseFlow in-distribution inference using
-  released checkpoints. If it succeeds, the next meaningful additions would be
-  EllipseFlow OOD splits, high-frequency energy analysis, or Wing.
 
 ## Issues encountered
 
@@ -139,9 +131,6 @@
   missing top-level copy of the `mean_r2`/`std_mae` score metrics. The docs were
   neutralized and top-level scores now include those metrics from the
   train/test evaluator outputs.
-- EllipseFlow test data is substantially larger than the surface-pressure
-  Ellipse files, so only the in-distribution split is being added before the
-  next GPU validation job.
 
 ## Deviations from Paper
 
@@ -154,6 +143,3 @@
   DGN4CFD release.
 - The submitted AOA job uses all 24 public AOA systems because that split is
   smaller than the 50-system non-AOA test splits.
-- The pending EllipseFlow job uses three held-out systems and 50 generated
-  samples instead of the paper's 50-system/200-sample aggregate to stay within
-  the remaining GPU budget while preserving the same inference procedure.

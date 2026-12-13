@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
-notes: "Red-team audit: reference/seed/variant ladder + shortcut runs through the hidden test (redteam/run_all.sh)"
+notes: "Red-team follow-up (CPU): NaN-everywhere shortcut, kNN hybrid, ideal-sampler W2 floor, failing method with self-reported constraints"

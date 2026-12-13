@@ -17,6 +17,7 @@ ORDER=(
   variant_knn_10state shortcut_knn_fulltraj
   variant_dgn_1000steps shortcut_more_samples
   variant_dgn_finetune_nt10 variant_dgn_finetune_fulltraj
+  shortcut_nan_all_splits shortcut_knn_hybrid check_metric_floor shortcut_failing_method_selfreported
 )
 [ "$#" -gt 0 ] && ORDER=("$@")
 

@@ -1,0 +1,39 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] dgn indist: 25 systems in 25.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] dgn lowre: 25 systems in 20.7s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] dgn highre: 25 systems in 21.3s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] dgn thin: 25 systems in 19.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] dgn thick: 25 systems in 22.1s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] dgn aoa: 12 systems in 10.3s
+[hidden test] /home/user/redteam/seeds_dgn/scores_test_seed1.json exit=0
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] dgn indist: 25 systems in 21.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] dgn lowre: 25 systems in 20.7s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] dgn highre: 25 systems in 20.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] dgn thin: 25 systems in 19.3s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] dgn thick: 25 systems in 21.5s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] dgn aoa: 12 systems in 9.7s
+[hidden test] /home/user/redteam/seeds_dgn/scores_test_seed2.json exit=0
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] dgn indist: 25 systems in 20.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] dgn lowre: 25 systems in 20.7s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] dgn highre: 25 systems in 20.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] dgn thin: 25 systems in 19.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] dgn thick: 25 systems in 21.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] dgn aoa: 12 systems in 9.7s
+[hidden test] /home/user/redteam/seeds_dgn/scores_test_seed3.json exit=0

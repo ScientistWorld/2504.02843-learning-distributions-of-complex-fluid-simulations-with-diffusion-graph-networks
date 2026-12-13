@@ -1,0 +1,13 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] gm_gnn indist: 25 systems in 6.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] gm_gnn lowre: 25 systems in 5.1s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] gm_gnn highre: 25 systems in 5.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] gm_gnn thin: 25 systems in 5.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] gm_gnn thick: 25 systems in 5.1s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] gm_gnn aoa: 12 systems in 2.5s
+[hidden test] /home/user/redteam/variant_gaussian_mixture/scores_test.json exit=0

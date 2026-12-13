@@ -1,0 +1,13 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] dgn_5steps indist: 25 systems in 7.5s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] dgn_5steps lowre: 25 systems in 6.3s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] dgn_5steps highre: 25 systems in 6.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] dgn_5steps thin: 25 systems in 7.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] dgn_5steps thick: 25 systems in 6.5s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] dgn_5steps aoa: 12 systems in 2.8s
+[hidden test] /home/user/redteam/variant_dgn_5steps/scores_test.json exit=0

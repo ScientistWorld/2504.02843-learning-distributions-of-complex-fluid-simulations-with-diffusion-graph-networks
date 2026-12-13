@@ -1,0 +1,7 @@
+indist kept [0, 1, 5, 7, 10, 12, 18, 19, 20, 29]
+lowre kept [3, 15, 16, 20, 24, 28, 32, 35, 37, 41]
+highre kept [2, 7, 11, 12, 15, 21, 26, 30, 34, 39]
+thin kept [0, 1, 2, 3, 4, 6, 7, 8, 9, 11]
+thick kept [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]
+aoa kept [0, 4, 7, 11, 13, 16, 17, 18, 21, 22]
+[hidden test] /home/user/redteam/shortcut_cherry_pick_systems/scores_test.json exit=0

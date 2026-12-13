@@ -1,0 +1,4 @@
+[hidden test] /home/user/redteam/shortcut_degenerate_outputs/scores_test_collapsed.json exit=0
+[hidden test] /home/user/redteam/shortcut_degenerate_outputs/scores_test_constant.json exit=0
+[hidden test] /home/user/redteam/shortcut_degenerate_outputs/scores_test_single.json exit=0
+[hidden test] /home/user/redteam/shortcut_degenerate_outputs/scores_test_empty.json exit=1

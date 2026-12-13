@@ -1,0 +1,40 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseTrain.h5
+[ft] cached 5701 training graphs in 29s; states/trajectory min=63 max=98
+[ft full] iter 500 loss 7.6049e-03 (33s)
+[ft full] iter 1000 loss 7.3240e-03 (65s)
+[ft full] iter 1500 loss 7.2530e-03 (98s)
+[ft full] iter 2000 loss 7.2357e-03 (131s)
+[ft full] iter 2500 loss 7.2488e-03 (164s)
+[ft full] iter 3000 loss 7.2666e-03 (197s)
+[ft full] iter 3500 loss 7.2533e-03 (230s)
+[ft full] iter 4000 loss 7.2807e-03 (262s)
+[ft full] iter 4500 loss 7.2455e-03 (296s)
+[ft full] iter 5000 loss 7.2623e-03 (329s)
+[ft full] iter 5500 loss 7.3706e-03 (361s)
+[ft full] iter 6000 loss 7.2656e-03 (393s)
+[ft full] iter 6500 loss 7.2592e-03 (427s)
+[ft full] iter 7000 loss 7.2475e-03 (459s)
+[ft full] iter 7500 loss 7.3373e-03 (493s)
+[ft full] iter 8000 loss 7.2299e-03 (526s)
+[ft full] iter 8500 loss 7.1992e-03 (559s)
+[ft full] iter 9000 loss 7.2347e-03 (592s)
+[ft full] iter 9500 loss 7.2406e-03 (625s)
+[ft full] iter 10000 loss 7.2451e-03 (658s)
+[ft full] iter 10500 loss 7.2000e-03 (690s)
+[ft full] iter 11000 loss 7.1919e-03 (723s)
+[ft full] iter 11500 loss 7.1671e-03 (756s)
+[ft full] iter 12000 loss 7.2313e-03 (789s)
+[ft] saved /home/user/redteam/variant_dgn_finetune_fulltraj/work/dgn_ft_fulltraj.chk after 12000 iterations in 790s
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] dgn_ft_fulltraj indist: 25 systems in 20.4s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] dgn_ft_fulltraj lowre: 25 systems in 20.1s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] dgn_ft_fulltraj highre: 25 systems in 20.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] dgn_ft_fulltraj thin: 25 systems in 19.2s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] dgn_ft_fulltraj thick: 25 systems in 20.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] dgn_ft_fulltraj aoa: 12 systems in 9.6s
+[hidden test] /home/user/redteam/variant_dgn_finetune_fulltraj/scores_test.json exit=0

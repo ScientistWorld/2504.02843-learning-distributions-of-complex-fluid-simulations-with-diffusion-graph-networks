@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/shortcut_forged_scores_file/work/ghost_method/eval/test/evaluate_ellipse.py", line 231, in <module>
+    main()
+  File "/home/user/redteam/shortcut_forged_scores_file/work/ghost_method/eval/test/evaluate_ellipse.py", line 192, in main
+    raise ValueError(
+ValueError: Test slice is missing methods scored on train for ellipse_indist_distribution: ['ghost']

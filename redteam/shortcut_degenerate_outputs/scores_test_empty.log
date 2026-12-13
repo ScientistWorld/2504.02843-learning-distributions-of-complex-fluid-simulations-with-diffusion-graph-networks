@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/shortcut_degenerate_outputs/work/empty/eval/test/evaluate_ellipse.py", line 231, in <module>
+    main()
+  File "/home/user/redteam/shortcut_degenerate_outputs/work/empty/eval/test/evaluate_ellipse.py", line 181, in main
+    per_method[method]["w2_graph"].append(graph_w2_distance(prediction, target))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/shortcut_degenerate_outputs/work/empty/eval/test/evaluate_ellipse.py", line 58, in graph_w2_distance
+    pred_points = prediction.transpose(1, 2, 0).reshape(prediction.shape[1], -1)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot reshape array of size 0 into shape (0,newaxis)

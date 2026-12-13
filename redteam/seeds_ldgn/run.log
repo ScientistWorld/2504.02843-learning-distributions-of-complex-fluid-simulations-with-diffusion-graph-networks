@@ -1,0 +1,26 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] ldgn indist: 25 systems in 10.2s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] ldgn lowre: 25 systems in 10.7s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] ldgn highre: 25 systems in 10.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] ldgn thin: 25 systems in 10.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] ldgn thick: 25 systems in 10.2s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] ldgn aoa: 12 systems in 5.3s
+[hidden test] /home/user/redteam/seeds_ldgn/scores_test_seed1.json exit=0
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] ldgn indist: 25 systems in 11.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] ldgn lowre: 25 systems in 10.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] ldgn highre: 25 systems in 10.5s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] ldgn thin: 25 systems in 10.0s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] ldgn thick: 25 systems in 9.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] ldgn aoa: 12 systems in 5.1s
+[hidden test] /home/user/redteam/seeds_ldgn/scores_test_seed2.json exit=0

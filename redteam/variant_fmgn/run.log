@@ -1,0 +1,13 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] fmgn indist: 25 systems in 19.2s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] fmgn lowre: 25 systems in 18.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] fmgn highre: 25 systems in 18.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] fmgn thin: 25 systems in 17.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] fmgn thick: 25 systems in 19.6s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] fmgn aoa: 12 systems in 9.2s
+[hidden test] /home/user/redteam/variant_fmgn/scores_test.json exit=0

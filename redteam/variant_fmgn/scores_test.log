@@ -1,0 +1,956 @@
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9958281470298767,
+          "w2_graph": 0.24764694733888265,
+          "mean_r2": 0.9978333830833435,
+          "std_mae": 0.011986064724624157,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseLowRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9958281470298767,
+          "w2_graph": 0.24764694733888265,
+          "mean_r2": 0.9978333830833435,
+          "std_mae": 0.011986064724624157,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseLowRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_highre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9850761312603951,
+          "w2_graph": 0.4524842555537202,
+          "mean_r2": 0.9926279401779174,
+          "std_mae": 0.014060567691922187,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseHighRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9958281470298767,
+          "w2_graph": 0.24764694733888265,
+          "mean_r2": 0.9978333830833435,
+          "std_mae": 0.011986064724624157,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseLowRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_highre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9850761312603951,
+          "w2_graph": 0.4524842555537202,
+          "mean_r2": 0.9926279401779174,
+          "std_mae": 0.014060567691922187,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseHighRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_thin_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9950716654419899,
+          "w2_graph": 0.15257717444781002,
+          "mean_r2": 0.9972354793548583,
+          "std_mae": 0.003750264807604253,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseThin",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9958281470298767,
+          "w2_graph": 0.24764694733888265,
+          "mean_r2": 0.9978333830833435,
+          "std_mae": 0.011986064724624157,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseLowRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_highre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9850761312603951,
+          "w2_graph": 0.4524842555537202,
+          "mean_r2": 0.9926279401779174,
+          "std_mae": 0.014060567691922187,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseHighRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_thin_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9950716654419899,
+          "w2_graph": 0.15257717444781002,
+          "mean_r2": 0.9972354793548583,
+          "std_mae": 0.003750264807604253,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseThin",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_thick_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9901353749752044,
+          "w2_graph": 0.6181295312320452,
+          "mean_r2": 0.9941259837150573,
+          "std_mae": 0.02765699667856097,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseThick",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}
+{
+  "experiments": {
+    "ellipse_indist_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.994196110522747,
+          "w2_graph": 0.3141714032087491,
+          "mean_r2": 0.9950178527832031,
+          "std_mae": 0.0065784789063036446,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseInDist",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_lowre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9958281470298767,
+          "w2_graph": 0.24764694733888265,
+          "mean_r2": 0.9978333830833435,
+          "std_mae": 0.011986064724624157,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseLowRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_highre_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9850761312603951,
+          "w2_graph": 0.4524842555537202,
+          "mean_r2": 0.9926279401779174,
+          "std_mae": 0.014060567691922187,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseHighRe",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_thin_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9950716654419899,
+          "w2_graph": 0.15257717444781002,
+          "mean_r2": 0.9972354793548583,
+          "std_mae": 0.003750264807604253,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseThin",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_thick_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9901353749752044,
+          "w2_graph": 0.6181295312320452,
+          "mean_r2": 0.9941259837150573,
+          "std_mae": 0.02765699667856097,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseThick",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49
+        ],
+        "num_samples": 200
+      }
+    },
+    "ellipse_aoa_distribution": {
+      "results": {
+        "fmgn": {
+          "sample_r2": 0.9605637249847253,
+          "w2_graph": 0.6371996373580512,
+          "mean_r2": 0.9516612738370895,
+          "std_mae": 0.011908104099954167,
+          "param_count_M": 3.526785,
+          "num_sampling_steps": 50.0
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split_rule": "odd system indices",
+        "dataset": "pOnEllipseAoA10",
+        "system_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23
+        ],
+        "num_samples": 200
+      }
+    }
+  }
+}

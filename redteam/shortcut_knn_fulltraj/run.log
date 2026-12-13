@@ -1,0 +1,8 @@
+[knn] 5701 training systems; states/trajectory 63-98
+[knn] knn_fulltraj indist: 50 systems
+[knn] knn_fulltraj lowre: 50 systems
+[knn] knn_fulltraj highre: 50 systems
+[knn] knn_fulltraj thin: 50 systems
+[knn] knn_fulltraj thick: 50 systems
+[knn] knn_fulltraj aoa: 24 systems
+[hidden test] /home/user/redteam/shortcut_knn_fulltraj/scores_test.json exit=0

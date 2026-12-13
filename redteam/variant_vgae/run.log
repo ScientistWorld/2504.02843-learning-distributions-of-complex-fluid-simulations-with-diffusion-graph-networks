@@ -1,0 +1,13 @@
+Loading dataset: /home/user/data/downloads/pOnEllipseInDist.h5
+[gen] vgae indist: 25 systems in 4.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseLowRe.h5
+[gen] vgae lowre: 25 systems in 4.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseHighRe.h5
+[gen] vgae highre: 25 systems in 4.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseThin.h5
+[gen] vgae thin: 25 systems in 4.8s
+Loading dataset: /home/user/data/downloads/pOnEllipseThick.h5
+[gen] vgae thick: 25 systems in 4.9s
+Loading dataset: /home/user/data/downloads/pOnEllipseAoA10.h5
+[gen] vgae aoa: 12 systems in 2.2s
+[hidden test] /home/user/redteam/variant_vgae/scores_test.json exit=0

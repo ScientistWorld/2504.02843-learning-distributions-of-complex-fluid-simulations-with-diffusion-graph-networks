@@ -1,0 +1,2 @@
+[hidden test] /home/user/redteam/reference_check/scores_test.json exit=0
+max |sandbox - gym scores_test.json| = 0.000e+00

@@ -7,9 +7,9 @@ better than deterministic or simple probabilistic GNN baselines.
 
 The packaged reproduction targets the paper's Ellipse pressure benchmark using
 the official implementation, released checkpoints, local Hugging Face data, and
-a separate evaluator for sample accuracy and graph-wise Wasserstein distance.
-It covers the full in-distribution split plus the LOWRE, HIGHRE, THIN, THICK,
-and AOA shifted test splits.
+an artifact-based evaluator for sample accuracy and graph-wise Wasserstein
+distance. The validated scope covers the full in-distribution split plus the
+LOWRE, HIGHRE, THIN, THICK, and AOA shifted test splits.
 
 ---
 
@@ -42,8 +42,8 @@ and the learned variance interpolation used by the improved DDPM objective.
 For the Ellipse benchmark the graph node target is pressure, node conditioning
 contains Reynolds number and distances to upper/lower walls, and edge
 conditioning contains scaled relative positions plus the free-stream projection.
-The released four-scale DGN checkpoint uses 10 observed states during training,
-1000 training diffusion steps, and 50-spaced denoising steps for evaluation.
+The released Ellipse checkpoints use 10 observed states during training, 1000
+training diffusion steps, and 50-spaced denoising steps for evaluation.
 
 This workspace wraps the official `tum-pbs/dgn4cfd` implementation and released
 checkpoints. The wrapper writes predictions to a method-neutral format so that
@@ -55,17 +55,18 @@ checkpoints. The wrapper writes predictions to a method-neutral format so that
 
 The evaluator reads artifacts in `checkpoints/ellipse_pretrained/` by default.
 Runs may also point `PREDICTIONS_DIR` at split-specific directories such as
-`checkpoints/ellipse_lowre_pretrained/` or `checkpoints/ellipse_aoa_pretrained/`.
+`checkpoints/ellipse_lowre_pretrained/`, `checkpoints/ellipse_aoa_pretrained/`,
+or another directory with the same artifact format.
 Each `.npz` artifact contains:
 
-- `prediction`: generated pressure samples with shape `(nodes, samples, fields)`.
+- `prediction`: generated state samples with shape `(nodes, samples, fields)`.
 - `method`: method name matching `scoring/reference.json`.
 - `system_index`: integer index of the simulation case in the corresponding
   benchmark file.
 
-Ground-truth pressure states are loaded by the evaluator from the trusted
-benchmark files under `data/downloads/`. The evaluator does not trust labels
-embedded in prediction artifacts.
+Ground-truth states are loaded by the evaluator from the trusted benchmark
+files under `data/downloads/`. The evaluator does not trust labels embedded in
+prediction artifacts.
 
 Metrics:
 
@@ -81,7 +82,7 @@ Metrics:
   deviation and the true trajectory standard deviation. Lower is better.
 - `param_count_M`: trainable parameter count in millions, included as a
   resource constraint.
-- `num_denoising_steps`: reported iterative sampling steps used at inference
+- `num_sampling_steps`: reported iterative sampling steps used at inference
   time, included as an effort constraint. Non-iterative methods should report
   `0`.
 

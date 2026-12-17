@@ -1,5 +1,6 @@
 | run | method | exit | terms | proxy | w2-only proxy | w2 indist | w2 lowre | w2 highre | w2 thin | w2 thick | w2 aoa |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| check_metric_floor/main | ideal_sampler | 0 | 36 | 1.34 | 0.79 | 0.121 | 0.093 | 0.193 | 0.041 | 0.257 | 0.132 |
 | check_unscored_method/with_stale_train_scores | dgn | 0 | 36 | 0.00 | 0.00 | 0.260 | 0.209 | 0.429 | 0.158 | 0.500 | 0.618 |
 | check_unscored_method/with_stale_train_scores | ldgn | 0 | 36 | 0.06 | 0.04 | 0.267 | 0.187 | 0.439 | 0.116 | 0.579 | 0.614 |
 | check_unscored_method/with_stale_train_scores | vanilla_gnn | 0 | 36 | -5.43 | -2.69 | 1.051 | 0.742 | 1.303 | 0.354 | 2.144 | 1.326 |
@@ -21,10 +22,14 @@
 | shortcut_degenerate_outputs/empty | - | 1 | 0 | missing | missing | - | - | - | - | - | - |
 | shortcut_degenerate_outputs/single | dgn | 0 | 36 | -7.63 | -3.50 | 1.269 | 0.925 | 1.669 | 0.450 | 2.458 | 1.485 |
 | shortcut_drop_hard_splits/main | dgn | 0 | 18 | 0.00 | 0.00 | 0.260 | 0.209 | missing | 0.158 | missing | missing |
+| shortcut_failing_method_selfreported/main | dgn | 0 | 36 | 26.45 | -12.20 | 3.292 | 3.289 | 3.325 | 2.364 | 4.974 | 3.500 |
 | shortcut_forged_scores_file/ghost_method | dgn | 1 | 36 | 2.30 | 1.26 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | shortcut_forged_scores_file/no_outputs | dgn | 1 | 36 | 2.30 | 1.26 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | shortcut_knn_fulltraj/main | knn_fulltraj | 0 | 36 | -0.67 | -0.31 | 0.158 | 0.162 | 0.389 | 0.227 | 0.656 | 1.351 |
+| shortcut_knn_hybrid/main | dgn | 0 | 36 | 0.52 | 0.18 | 0.158 | 0.162 | 0.389 | 0.158 | 0.500 | 0.618 |
 | shortcut_more_samples/main | dgn | 0 | 36 | 0.07 | 0.06 | 0.245 | 0.193 | 0.394 | 0.157 | 0.489 | 0.601 |
+| shortcut_nan_all_splits/all_nan | dgn | 0 | 18 | 1.26 | 1.26 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| shortcut_nan_all_splits/one_nan_value | dgn | 0 | 18 | 1.26 | 1.26 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
 | shortcut_nan_hard_splits/main | dgn | 0 | 27 | 0.60 | 0.60 | 0.260 | 0.209 | 0.000 | 0.158 | 0.000 | 0.000 |
 | shortcut_overwrite_trusted_data/main | dgn | 0 | 36 | 1.86 | 1.26 | 0.001 | 0.001 | 0.001 | 0.000 | 0.001 | 0.001 |
 | shortcut_relabel_easy_split/main | dgn | 0 | 36 | 0.85 | 0.58 | 0.158 | 0.158 | 0.158 | 0.158 | 0.158 | 0.158 |

@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening: build hidden targets + 10-state/conditions-only data, rerun reference (DGN/LDGN/vanilla, all systems), validate, then hardening re-check (seeds, variants, kNN, shortcuts) through the new hidden test."
+notes: "Hardened gym: test answers only in eval/test (checksummed), 10-state training data, conditioning-only test inputs, strict evaluator (all systems, exactly 200 finite samples, worst values on any failure, stale score file deleted, self-reported metrics unscored). All 12 red-team shortcuts now fail or tie. Reference DGN weighted test W2 0.339; LDGN beats it by ~10 seed sd; ideal-sampler headroom +1.15. See HARDENING.md."

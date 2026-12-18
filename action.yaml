@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Red-team follow-up (CPU): NaN-everywhere shortcut, kNN hybrid, ideal-sampler W2 floor, failing method with self-reported constraints"
+action: done
+notes: "Red-team audit written to REDTEAM.md: weaker variants score lower (paper order reproduced), but test answers are in visible data and NaN/self-reported/relabel/forged-file shortcuts beat the reference"

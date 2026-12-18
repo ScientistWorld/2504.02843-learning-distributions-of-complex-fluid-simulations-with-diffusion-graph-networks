@@ -4,6 +4,16 @@
 
 ## Progress Log
 
+### [2026-12-18] - secondary_claims (hardening)
+- Test answers moved to `eval/test/targets/` (checksummed). The methods see only `data/ellipse/`: 10-state training
+  data, a 25-system in-distribution development set and conditioning-only test inputs. Shifted splits are now scored
+  on all 50/24 systems.
+- Evaluator rewritten: fixed split directories, every method on disk scored, all systems × exactly 200 finite samples
+  required or the worst value everywhere, bounded metrics, stale score file deleted. The self-reported parameter/step
+  metrics were removed from scoring and are now rules.
+- Reference DGN/LDGN/vanilla rerun from the final code (hidden-test weighted w2 0.339, close to the paper's Table 7).
+  LDGN beats the reference by about 10 seed sds; all 12 fixed red-team shortcuts fail or tie. See HARDENING.md.
+
 ### [2026-06-01 07:48] - secondary_claims
 - Final verification confirmed the scored gym is the six validated Ellipse
   experiments present in `scoring/scores.json`.

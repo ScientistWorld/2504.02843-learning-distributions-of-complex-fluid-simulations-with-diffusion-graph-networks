@@ -9,7 +9,7 @@ states. This is the layout read by `dgn4cfd.datasets.pOnEllipse`.
 
 | file | systems | pressure columns |
 |---|---|---|
-| `pOnEllipseTrain_nt10.h5` | 5000 training simulations | first 10 states |
+| `pOnEllipseTrain_nt10.h5` | 5701 training simulations | first 10 states |
 | `pOnEllipseInDist_dev.h5` | 25 development simulations (even indices of the in-distribution split; `system_index`) | full trajectory (`num_states`, 60-98) |
 | `pOnEllipse{InDist,LowRe,HighRe,Thin,Thick,AoA10}_inputs.h5` | every system of each split | one zero placeholder column, no information |
 

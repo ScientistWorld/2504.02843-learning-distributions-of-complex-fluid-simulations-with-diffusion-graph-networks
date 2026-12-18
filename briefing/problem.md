@@ -16,7 +16,7 @@ distribution (about three shedding periods, 60-98 states).
 
 What is available:
 
-- **Training data:** 5000 simulations (Re 500-1000, thickness 0.5-0.8), each
+- **Training data:** 5701 simulations (Re 500-1000, thickness 0.5-0.8), each
   with only its first 10 consecutive equilibrium states. That is roughly a
   quarter of one shedding period, so no training simulation shows its own full
   distribution.

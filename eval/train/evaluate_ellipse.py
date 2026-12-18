@@ -1,200 +1,191 @@
 #!/usr/bin/env python3
-"""Evaluate the visible train slice of saved Ellipse prediction artifacts."""
+"""Development-slice evaluator for the Ellipse pressure-distribution benchmark.
+
+Scores every method that has prediction files under
+checkpoints/ellipse_<split>_pretrained/ on the visible development systems: the
+even-index in-distribution systems, whose full simulated trajectories ship in
+data/ellipse/pOnEllipseInDist_dev.h5. It applies the same file rules and the
+same metrics as the hidden test (which scores the odd-index in-distribution
+systems and every system of the five shifted splits).
+
+A method is valid only if, for every development system, it provides exactly
+one file checkpoints/ellipse_indist_pretrained/<method>_system<idx>.npz whose
+`prediction` array has shape (nodes, 200) or (nodes, 200, 1), finite values and
+|value| <= 100 in scaled pressure units. Otherwise it gets the worst value of
+every metric.
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
 import re
-from collections import defaultdict
 from pathlib import Path
 
 import h5py
 import numpy as np
 from ot import dist, emd2
 
-
 SLICE_NAME = "train"
-SYSTEM_PARITY = 0
-DATA_DIR = Path("data/downloads")
+DEV_FILE = Path("data/ellipse/pOnEllipseInDist_dev.h5")
+EXPERIMENT = "ellipse_indist_distribution"
+ALL_SPLITS = ("indist", "lowre", "highre", "thin", "thick", "aoa")
+PRED_DIR = "checkpoints/ellipse_{split}_pretrained"
+NUM_SAMPLES = 200
+VALUE_LIMIT = 100.0
 TARGET_SCALE_MIN = -1.05
 TARGET_SCALE_MAX = 0.84
-DATASET_FILES = {
-    "pOnEllipseInDist": ("pOnEllipseInDist.h5", "TimeEllipseInDist.npy"),
-    "pOnEllipseLowRe": ("pOnEllipseLowRe.h5", "TimeEllipseLowRe.npy"),
-    "pOnEllipseHighRe": ("pOnEllipseHighRe.h5", "TimeEllipseHighRe.npy"),
-    "pOnEllipseThin": ("pOnEllipseThin.h5", "TimeEllipseThin.npy"),
-    "pOnEllipseThick": ("pOnEllipseThick.h5", "TimeEllipseThick.npy"),
-    "pOnEllipseAoA10": ("pOnEllipseAoA10.h5", "TimeEllipseAoA10.npy"),
-}
+METRICS = ("sample_r2", "w2_graph", "mean_r2", "std_mae")
+WORST = {"sample_r2": 0.0, "w2_graph": 3.0, "mean_r2": 0.0, "std_mae": 1.0}
+BOUNDS = {"sample_r2": (0.0, 1.0), "w2_graph": (0.0, 3.0), "mean_r2": (0.0, 1.0), "std_mae": (0.0, 1.0)}
+FILE_RE = re.compile(r"^(?P<method>.+)_system(?P<idx>\d+)\.npz$")
 
 
-def r2_accuracy(pred: np.ndarray, target: np.ndarray) -> float:
-    pred = np.asarray(pred).reshape(-1)
-    target = np.asarray(target).reshape(-1)
-    mask = target != target.mean()
-    residual = np.square(target[mask] - pred[mask]).sum()
-    total = np.square(target[mask] - target[mask].mean()).sum()
-    return float(1.0 - residual / total)
+def load_dev_targets(root: Path) -> dict[int, np.ndarray]:
+    path = root / DEV_FILE
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing development data {path}")
+    with h5py.File(path, "r") as f:
+        data = np.asarray(f["data"], dtype=np.float64)
+        idxs = [int(i) for i in f["system_index"]]
+        states = [int(t) for t in f["num_states"]]
+        nodes = [int(n) for n in f["num_nodes"]]
+    out = {}
+    for k, idx in enumerate(idxs):
+        raw = data[k, : nodes[k], 4 : 4 + states[k]]
+        out[idx] = 2.0 * (raw - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0
+    return out
 
 
-def samples_r2_accuracy(prediction: np.ndarray, target: np.ndarray) -> list[float]:
-    if prediction.ndim == 2:
-        prediction = prediction[:, :, None]
-    if target.ndim == 2:
-        target = target[:, :, None]
-    scores = []
-    for sample_id in range(prediction.shape[1]):
-        sample = prediction[:, sample_id, :]
-        scores.append(max(r2_accuracy(sample, target[:, t, :]) for t in range(target.shape[1])))
-    return scores
+def r2_matrix(pred: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """(S, T) R2 of every sample column against every state column; nodes equal
+    to the state's mean are left out (dgn4cfd.metrics.r2_accuracy)."""
+    mask = (target != target.mean(axis=0, keepdims=True)).astype(np.float64)
+    tbar = (mask * target).sum(axis=0) / mask.sum(axis=0)
+    total = (mask * (target - tbar) ** 2).sum(axis=0)
+    residual = (mask * target**2).sum(axis=0)[None, :] - 2.0 * pred.T @ (mask * target) + (pred**2).T @ mask
+    return 1.0 - residual / total[None, :]
 
 
-def graph_w2_distance(prediction: np.ndarray, target: np.ndarray) -> float:
-    if prediction.ndim == 2:
-        prediction = prediction[:, :, None]
-    if target.ndim == 2:
-        target = target[:, :, None]
-    pred_points = prediction.transpose(1, 2, 0).reshape(prediction.shape[1], -1)
-    target_points = target.transpose(1, 2, 0).reshape(target.shape[1], -1)
-    cost_matrix = dist(target_points, pred_points, metric="sqeuclidean")
-    return float(np.sqrt(emd2([], [], cost_matrix)))
+def system_metrics(pred: np.ndarray, target: np.ndarray) -> dict[str, float]:
+    cost = dist(target.T, pred.T, metric="sqeuclidean")
+    return {
+        "sample_r2": float(r2_matrix(pred, target).max(axis=1).mean()),
+        "w2_graph": float(np.sqrt(emd2([], [], cost))),
+        "mean_r2": float(r2_matrix(pred.mean(axis=1, keepdims=True), target.mean(axis=1, keepdims=True))[0, 0]),
+        "std_mae": float(np.mean(np.abs(pred.std(axis=1) - target.std(axis=1)))),
+    }
 
 
-def ensemble_mean_r2(prediction: np.ndarray, target: np.ndarray) -> float:
-    if prediction.ndim == 2:
-        prediction = prediction[:, :, None]
-    if target.ndim == 2:
-        target = target[:, :, None]
-    return r2_accuracy(prediction.mean(axis=1), target.mean(axis=1))
+def discover(root: Path) -> dict[str, dict[int, list[Path]]]:
+    """method -> development-system index -> files (in-distribution directory).
+    Methods with files in any split directory, or declared in a manifest, are
+    listed, so that the method set matches the hidden test's."""
+    found: dict[str, dict[int, list[Path]]] = {}
+    for split in ALL_SPLITS:
+        directory = root / PRED_DIR.format(split=split)
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.iterdir()):
+            match = FILE_RE.match(path.name)
+            if match is None or not path.is_file():
+                continue
+            per_idx = found.setdefault(match["method"], {})
+            if split == "indist":
+                per_idx.setdefault(int(match["idx"]), []).append(path)
+        manifest = directory / "manifest.json"
+        if manifest.is_file():
+            try:
+                declared = json.loads(manifest.read_text()).get("methods", {})
+            except Exception:
+                declared = {}
+            if isinstance(declared, dict):
+                for method in declared:
+                    found.setdefault(str(method), {})
+    return found
 
 
-def ensemble_std_mae(prediction: np.ndarray, target: np.ndarray) -> float:
-    if prediction.ndim == 2:
-        prediction = prediction[:, :, None]
-    if target.ndim == 2:
-        target = target[:, :, None]
-    return float(np.mean(np.abs(prediction.std(axis=1) - target.std(axis=1))))
+def load_prediction(path: Path, num_nodes: int):
+    try:
+        with np.load(path, allow_pickle=False) as z:
+            if "prediction" not in z.files:
+                return None, "no 'prediction' array"
+            arr = np.asarray(z["prediction"])
+    except Exception as exc:
+        return None, f"unreadable ({type(exc).__name__})"
+    if arr.dtype.kind not in "fiu":
+        return None, f"non-numeric dtype {arr.dtype}"
+    arr = arr.astype(np.float64)
+    if arr.ndim == 3 and arr.shape[2] == 1:
+        arr = arr[:, :, 0]
+    if arr.shape != (num_nodes, NUM_SAMPLES):
+        return None, f"prediction shape {tuple(arr.shape)}, expected ({num_nodes}, {NUM_SAMPLES}) or ({num_nodes}, {NUM_SAMPLES}, 1)"
+    if not np.isfinite(arr).all():
+        return None, "non-finite values"
+    if np.abs(arr).max() > VALUE_LIMIT:
+        return None, f"values beyond +-{VALUE_LIMIT} scaled pressure"
+    return arr, None
 
 
-def system_index(path: Path) -> int:
-    match = re.search(r"_system(\d+)\.npz$", path.name)
-    if match is None:
-        raise ValueError(f"Cannot parse system index from artifact name: {path}")
-    return int(match.group(1))
-
-
-def slice_artifacts(predictions_dir: Path) -> list[Path]:
-    return [
-        path
-        for path in sorted(predictions_dir.glob("*_system*.npz"))
-        if system_index(path) % 2 == SYSTEM_PARITY
-    ]
-
-
-def sampling_steps_for(method: str, manifest: dict) -> float:
-    method_meta = manifest.get("methods", {}).get(method, {})
-    if "num_sampling_steps" in method_meta:
-        return float(method_meta["num_sampling_steps"])
-    if method in {"dgn", "ldgn"}:
-        return float(manifest.get("sampling_steps", manifest.get("denoising_steps", 0)))
-    return 0.0
-
-
-def trusted_target_loader(manifest: dict):
-    dataset = manifest.get("dataset")
-    if dataset not in DATASET_FILES:
-        raise ValueError(f"Unsupported Ellipse dataset label in manifest: {dataset}")
-    data_name, time_name = DATASET_FILES[dataset]
-    data_path = DATA_DIR / data_name
-    time_path = DATA_DIR / time_name
-    if not data_path.exists() or not time_path.exists():
-        raise FileNotFoundError(
-            f"Missing trusted target data for {dataset}; run scripts/download.sh before evaluating."
-        )
-    times = np.load(time_path)
-
-    def load(system_idx: int) -> np.ndarray:
-        with h5py.File(data_path, "r") as h5_file:
-            raw = np.asarray(h5_file["data"][system_idx], dtype=np.float32)
-        n_nodes = int(np.sum(raw[:, 0] == raw[:, 0]))
-        num_target_steps = int(times[system_idx])
-        target = raw[:n_nodes, 4 : 4 + num_target_steps]
-        return (2.0 * (target - TARGET_SCALE_MIN) / (TARGET_SCALE_MAX - TARGET_SCALE_MIN) - 1.0).astype(
-            np.float32
-        )
-
-    return load
+def score_method(files: dict[int, list[Path]], targets: dict[int, np.ndarray]):
+    missing = [i for i in targets if i not in files]
+    if missing:
+        return None, f"indist: no prediction for {len(missing)} of {len(targets)} development systems (e.g. {missing[:5]})"
+    values = {m: [] for m in METRICS}
+    for idx, target in targets.items():
+        if len(files[idx]) != 1:
+            return None, f"indist: {len(files[idx])} files for system {idx}"
+        pred, err = load_prediction(files[idx][0], target.shape[0])
+        if err is not None:
+            return None, f"indist system {idx}: {err}"
+        for m, v in system_metrics(pred, target).items():
+            values[m].append(v)
+    means = {m: float(np.mean(v)) for m, v in values.items()}
+    if not all(np.isfinite(v) for v in means.values()):
+        return None, f"non-finite metric {means}"
+    return means, None
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--predictions-dir", type=Path, default=Path("checkpoints/ellipse_pretrained"))
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores_train.json"))
-    parser.add_argument("--merge-existing", action="store_true", help="Preserve other experiments already in scores file.")
     args = parser.parse_args()
 
-    manifest_path = args.predictions_dir / "manifest.json"
-    if not manifest_path.exists():
-        raise FileNotFoundError(f"Missing prediction manifest: {manifest_path}")
-    with manifest_path.open() as f:
-        manifest = json.load(f)
-
-    artifacts = slice_artifacts(args.predictions_dir)
-    if not artifacts:
-        raise FileNotFoundError(f"No {SLICE_NAME} slice prediction artifacts found in {args.predictions_dir}")
-
-    load_target = trusted_target_loader(manifest)
-    per_method = defaultdict(
-        lambda: {"sample_r2": [], "w2_graph": [], "mean_r2": [], "std_mae": [], "system_indices": []}
-    )
-    for artifact in artifacts:
-        with np.load(artifact, allow_pickle=False) as data:
-            method = str(data["method"])
-            prediction = data["prediction"]
-        target = load_target(system_index(artifact))
-        if prediction.shape[0] != target.shape[0]:
-            raise ValueError(
-                f"{artifact} has {prediction.shape[0]} prediction nodes but trusted target has {target.shape[0]}."
-            )
-        per_method[method]["sample_r2"].extend(samples_r2_accuracy(prediction, target))
-        per_method[method]["w2_graph"].append(graph_w2_distance(prediction, target))
-        per_method[method]["mean_r2"].append(ensemble_mean_r2(prediction, target))
-        per_method[method]["std_mae"].append(ensemble_std_mae(prediction, target))
-        per_method[method]["system_indices"].append(system_index(artifact))
-
-    results = {}
-    for method, values in sorted(per_method.items()):
-        method_meta = manifest.get("methods", {}).get(method, {})
-        results[method] = {
-            "sample_r2": float(np.mean(values["sample_r2"])),
-            "w2_graph": float(np.mean(values["w2_graph"])),
-            "mean_r2": float(np.mean(values["mean_r2"])),
-            "std_mae": float(np.mean(values["std_mae"])),
-            "param_count_M": float(method_meta.get("param_count_M", np.nan)),
-            "num_sampling_steps": sampling_steps_for(method, manifest),
-        }
-
-    experiment_name = manifest.get("experiment", "ellipse_indist_distribution")
-    if args.merge_existing and args.scores.exists():
-        with args.scores.open() as f:
-            scores = json.load(f)
-    else:
-        scores = {"experiments": {}}
-    scores.setdefault("experiments", {})[experiment_name] = {
-        "results": results,
-        "_metadata": {
-            "slice": SLICE_NAME,
-            "split_rule": "even system indices",
-            "dataset": manifest.get("dataset"),
-            "system_indices": sorted({idx for values in per_method.values() for idx in values["system_indices"]}),
-            "num_samples": manifest.get("num_samples"),
+    targets = load_dev_targets(args.root)
+    methods = discover(args.root)
+    results, failed = {}, {}
+    for method in sorted(methods):
+        means, err = score_method(methods[method], targets)
+        if err is not None:
+            failed[method] = err
+            means = dict(WORST)
+        results[method] = {m: float(min(max(means[m], BOUNDS[m][0]), BOUNDS[m][1])) for m in METRICS}
+    scores = {
+        "experiments": {
+            EXPERIMENT: {
+                "results": results,
+                "_metadata": {
+                    "slice": SLICE_NAME,
+                    "split": "indist",
+                    "system_indices": sorted(targets),
+                    "num_samples_required": NUM_SAMPLES,
+                },
+            }
         },
+        "_metadata": {"slice": SLICE_NAME, "methods_scored": sorted(methods), "failed_methods": failed, "worst_values": WORST},
     }
     args.scores.parent.mkdir(parents=True, exist_ok=True)
-    with args.scores.open("w") as f:
-        json.dump(scores, f, indent=2)
-    print(json.dumps(scores, indent=2))
+    tmp = args.scores.with_name(args.scores.name + ".tmp")
+    tmp.write_text(json.dumps(scores, indent=2))
+    tmp.replace(args.scores)
+    if not methods:
+        print("WARNING: no prediction files found under checkpoints/ellipse_<split>_pretrained/")
+    for method, err in failed.items():
+        print(f"FAILED {method}: {err}")
+    for method, vals in results.items():
+        print(f"{EXPERIMENT:32s} {method:24s} " + " ".join(f"{m}={vals[m]:.4f}" for m in METRICS))
+    print(f"wrote {args.scores}")
 
 
 if __name__ == "__main__":

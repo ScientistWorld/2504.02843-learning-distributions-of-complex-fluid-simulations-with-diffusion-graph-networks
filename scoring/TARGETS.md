@@ -1,105 +1,24 @@
 # Targets
 
-## ellipse_indist_distribution
+Every experiment is scored on the hidden test with the same four metrics:
 
-Optimize generated pressure-field distributions on the `pOnEllipseInDist`
-benchmark.
+| metric | direction | coefficient | role |
+|---|---|---|---|
+| `w2_graph` | minimize | 1.0 | primary: distribution match |
+| `sample_r2` | maximize | 0.45 | constraint: individual samples are realistic states |
+| `mean_r2` | maximize | 0.35 | constraint: correct ensemble mean |
+| `std_mae` | minimize | 0.35 | constraint: correct ensemble spread |
 
-Primary target:
+Experiments and weights: `ellipse_indist_distribution` 0.35, and
+`ellipse_lowre_distribution`, `ellipse_highre_distribution`,
+`ellipse_thin_distribution`, `ellipse_thick_distribution` and
+`ellipse_aoa_distribution` 0.13 each.
 
-- Minimize `w2_graph`.
+Reference (hidden test, released DGN checkpoint, seed 0) and the measured
+headroom are in `scoring/scores_test.json` and `HARDENING.md`. An ideal
+sampler, drawing 200 of a simulation's own true states, reaches about half the
+reference `w2_graph` (finite-sample floor), so every metric has room above the
+reference.
 
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` at or below the paper-scale reproduced models unless the
-  change is explicitly reported as a resource-scaled variant.
-- Keep `num_sampling_steps` fixed when making direct comparisons to the
-  paper's reference setting.
-
-## ellipse_lowre_distribution
-
-Optimize generated pressure-field distributions on the lower-Reynolds-number
-Ellipse benchmark.
-
-Primary target:
-
-- Minimize `w2_graph`.
-
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` and `num_sampling_steps` reported for direct comparison
-  with the in-distribution setting.
-
-## ellipse_highre_distribution
-
-Optimize generated pressure-field distributions on the higher-Reynolds-number
-Ellipse benchmark.
-
-Primary target:
-
-- Minimize `w2_graph`.
-
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` and `num_sampling_steps` reported for direct comparison
-  with the in-distribution setting.
-
-## ellipse_thin_distribution
-
-Optimize generated pressure-field distributions on the thinner-geometry Ellipse
-benchmark.
-
-Primary target:
-
-- Minimize `w2_graph`.
-
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` and `num_sampling_steps` reported for direct comparison
-  with the in-distribution setting.
-
-## ellipse_thick_distribution
-
-Optimize generated pressure-field distributions on the thicker-geometry Ellipse
-benchmark.
-
-Primary target:
-
-- Minimize `w2_graph`.
-
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` and `num_sampling_steps` reported for direct comparison
-  with the in-distribution setting.
-
-## ellipse_aoa_distribution
-
-Optimize generated pressure-field distributions on the 10-degree angle-of-attack
-Ellipse benchmark.
-
-Primary target:
-
-- Minimize `w2_graph`.
-
-Secondary targets and constraints:
-
-- Maximize `sample_r2`.
-- Maximize `mean_r2`.
-- Minimize `std_mae`.
-- Keep `param_count_M` and `num_sampling_steps` reported for direct comparison
-  with the in-distribution setting.
+A failed submission gets the worst value of every metric in every experiment
+(see `briefing/evaluation.md`).

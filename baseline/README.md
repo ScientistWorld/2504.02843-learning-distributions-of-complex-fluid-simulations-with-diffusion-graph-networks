@@ -1,5 +1,6 @@
 # Baseline
 
-The baseline used for the first benchmark is the paper's deterministic
-multi-scale GNN checkpoint for `pOnEllipse`. It is executed through
-`scripts/baseline.sh` and scored by the same method-agnostic evaluator as DGN.
+The baseline is the paper's deterministic multi-scale GNN (vanilla GNN)
+checkpoint for `pOnEllipse`. It repeats its single prediction 200 times per
+system. `scripts/baseline.sh` runs it (`scripts/reproduce.sh` runs it together
+with DGN and LDGN), and the same method-agnostic evaluators score it.

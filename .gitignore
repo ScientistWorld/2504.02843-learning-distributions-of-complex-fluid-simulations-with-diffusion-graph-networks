@@ -242,3 +242,15 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Benchmark data derived from the public Ellipse release (committed: small, and the
+# raw test files that hold the hidden-test answers must not live in the workspace).
+!data/ellipse/
+!data/ellipse/*.h5
+# Hidden-test answers live only in eval/test/.
+!eval/test/targets/
+!eval/test/targets/*.npz
+# Red-team / hardening sandboxes and generated predictions.
+redteam/*/work/
+redteam/hardening/work/
+!data/README.md

@@ -1,39 +1,21 @@
 #!/usr/bin/env bash
+# Reference run: the paper's DGN and LDGN (released checkpoints) and the vanilla GNN
+# baseline on every system of the six Ellipse splits, 200 samples per system,
+# 50 evenly spaced denoising steps, seed 0; then the development and hidden-test scores.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-# Assumes scripts/download.sh has already been run on an internet-connected node.
 METHODS="${METHODS:-dgn ldgn vanilla_gnn}"
-NUM_SYSTEMS="${NUM_SYSTEMS:-50}"
-AOA_NUM_SYSTEMS="${AOA_NUM_SYSTEMS:-24}"
-NUM_SAMPLES="${NUM_SAMPLES:-200}"
-DENOISING_STEPS="${DENOISING_STEPS:-50}"
-BATCH_SIZE="${BATCH_SIZE:-25}"
-
 for DATASET_NAME in indist lowre highre thin thick aoa; do
-  RUN_NUM_SYSTEMS="$NUM_SYSTEMS"
-  if [ "$DATASET_NAME" = "aoa" ]; then
-    RUN_NUM_SYSTEMS="$AOA_NUM_SYSTEMS"
-  fi
-
-  OUTPUT_DIR="checkpoints/ellipse_${DATASET_NAME}_pretrained" \
-  DATASET="$DATASET_NAME" \
-  METHODS="$METHODS" \
-  NUM_SYSTEMS="$RUN_NUM_SYSTEMS" \
-  NUM_SAMPLES="$NUM_SAMPLES" \
-  DENOISING_STEPS="$DENOISING_STEPS" \
-  BATCH_SIZE="$BATCH_SIZE" \
+  DATASET="$DATASET_NAME" METHODS="$METHODS" NUM_SYSTEMS=0 NUM_SAMPLES=200 \
+  DENOISING_STEPS=50 BATCH_SIZE="${BATCH_SIZE:-200}" SEED="${SEED:-0}" \
     scripts/method.sh
-
-  MERGE=1
-  if [ "$DATASET_NAME" = "indist" ]; then
-    MERGE=0
-  fi
-  PREDICTIONS_DIR="checkpoints/ellipse_${DATASET_NAME}_pretrained" \
-  MERGE_SCORES="$MERGE" \
-    scripts/evaluate.sh
 done
 
-python validate.py --compare
+scripts/evaluate_train.sh
+scripts/evaluate.sh
+if [ -d eval/test ]; then
+  scripts/evaluate_test.sh
+fi

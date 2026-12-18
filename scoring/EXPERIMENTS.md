@@ -1,37 +1,49 @@
 # Experiments
 
-## ellipse_indist_distribution
+Each experiment scores, on held-out simulations, how well generated pressure
+fields reproduce the full equilibrium distribution of each simulation. The
+method sees only the mesh and the flow parameters of these simulations, and was
+trained on 10-state stretches of other simulations. Four numbers are reported
+per experiment:
 
-This experiment checks whether generated pressure fields for held-out Ellipse
-simulations match the full distribution of simulated equilibrium states. It
-compares deterministic single-field prediction against sample-generating
-methods using best-sample accuracy, distribution distance, ensemble-mean
-accuracy, and ensemble-spread error.
+- distribution distance (`w2_graph`, primary);
+- realism of individual samples (`sample_r2`);
+- accuracy of the ensemble mean (`mean_r2`);
+- accuracy of the ensemble spread (`std_mae`).
 
-## ellipse_lowre_distribution
+The distance rewards matching the whole distribution. The other three keep it
+honest: a method cannot gain by drawing unrealistic fields, collapsing to one
+mean field, or getting the spread wrong.
 
-This experiment checks whether the same pressure-field distribution benchmark
-continues to work when the test simulations have lower Reynolds numbers than
-the in-distribution data.
+## ellipse_indist_distribution (weight 0.35)
 
-## ellipse_highre_distribution
+Simulations from the same parameter range as the training data (Re 500-1000,
+thickness 0.5-0.8). This is the main test: can the full distribution of a new
+simulation be recovered when no training simulation shows its own full
+distribution? 25 test simulations; 25 more serve as the visible development
+set.
 
-This experiment checks whether generated pressure-field distributions remain
-accurate when the test simulations have higher Reynolds numbers than the
-in-distribution data.
+## ellipse_lowre_distribution (weight 0.13)
 
-## ellipse_thin_distribution
+All 50 simulations at Reynolds numbers below the training range (400-500).
+Checks that the learned distributions extrapolate to slower, more regular
+shedding.
 
-This experiment checks whether the distributional predictor remains reliable
-when the test ellipses are thinner than the training-domain geometries.
+## ellipse_highre_distribution (weight 0.13)
 
-## ellipse_thick_distribution
+All 50 simulations at Reynolds numbers above the training range (1000-1100).
 
-This experiment checks whether the distributional predictor remains reliable
-when the test ellipses are thicker than the training-domain geometries.
+## ellipse_thin_distribution (weight 0.13)
 
-## ellipse_aoa_distribution
+All 50 simulations of ellipses thinner than any in training (0.45-0.5). These
+have low temporal variance.
 
-This experiment checks whether generated pressure-field distributions remain
-reliable when the ellipse is rotated relative to the free-stream direction, a
-shift not present in the training-domain trajectories.
+## ellipse_thick_distribution (weight 0.13)
+
+All 50 simulations of ellipses thicker than any in training (0.8-0.9). These
+have the largest temporal variance, so the distribution is hardest to match.
+
+## ellipse_aoa_distribution (weight 0.13)
+
+All 24 simulations of ellipses rotated 10 degrees against the flow, a geometry
+never seen in training.

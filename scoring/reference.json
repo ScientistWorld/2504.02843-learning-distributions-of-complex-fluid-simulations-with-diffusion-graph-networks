@@ -5,108 +5,372 @@
       "weight": 0.35,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.984, "w2_graph": 0.96, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.994, "w2_graph": 0.29, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.995, "w2_graph": 0.23, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.984,
+          "w2_graph": 0.96
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.994,
+          "w2_graph": 0.29
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.995,
+          "w2_graph": 0.23
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: 25 of the paper's 50 systems (odd indices; the even 25 are the visible development set), 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     },
     "ellipse_lowre_distribution": {
       "description": "pOnEllipse lower-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse LOWRE columns in Tables 5 and 7.",
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.991, "w2_graph": 0.70, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.997, "w2_graph": 0.21, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.998, "w2_graph": 0.17, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.991,
+          "w2_graph": 0.7
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.997,
+          "w2_graph": 0.21
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.998,
+          "w2_graph": 0.17
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: all 50 systems, 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     },
     "ellipse_highre_distribution": {
       "description": "pOnEllipse higher-Reynolds-number OOD pressure-field distribution learning. Reference values are from the paper's Ellipse HIGHRE columns in Tables 5 and 7.",
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.974, "w2_graph": 1.32, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.988, "w2_graph": 0.42, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.986, "w2_graph": 0.42, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.974,
+          "w2_graph": 1.32
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.988,
+          "w2_graph": 0.42
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.986,
+          "w2_graph": 0.42
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: all 50 systems, 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     },
     "ellipse_thin_distribution": {
       "description": "pOnEllipse thinner-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THIN columns in Tables 5 and 7.",
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.992, "w2_graph": 0.35, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.994, "w2_graph": 0.16, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.997, "w2_graph": 0.10, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.992,
+          "w2_graph": 0.35
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.994,
+          "w2_graph": 0.16
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.997,
+          "w2_graph": 0.1
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: all 50 systems, 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     },
     "ellipse_thick_distribution": {
       "description": "pOnEllipse thicker-geometry OOD pressure-field distribution learning. Reference values are from the paper's Ellipse THICK columns in Tables 5 and 7.",
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.964, "w2_graph": 2.15, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.992, "w2_graph": 0.56, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.991, "w2_graph": 0.57, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.964,
+          "w2_graph": 2.15
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.992,
+          "w2_graph": 0.56
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.991,
+          "w2_graph": 0.57
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: all 50 systems, 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     },
     "ellipse_aoa_distribution": {
       "description": "pOnEllipse 10-degree angle-of-attack OOD pressure-field distribution learning. Reference values are from the paper's Ellipse AOA columns in Tables 5 and 7.",
       "weight": 0.13,
       "primary_metric": "w2_graph",
       "metrics": {
-        "sample_r2": {"higher_is_better": true, "coefficient": 0.45, "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."},
-        "w2_graph": {"higher_is_better": false, "coefficient": -1.0, "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."},
-        "mean_r2": {"higher_is_better": true, "coefficient": 0.35, "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."},
-        "std_mae": {"higher_is_better": false, "coefficient": -0.35, "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1, "description": "Model parameter count in millions tracks the paper's efficiency constraint independent of hardware."},
-        "num_sampling_steps": {"higher_is_better": false, "coefficient": -0.02, "description": "Number of sampling steps tracks sampling-cost changes without using wall-clock speed."}
+        "sample_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.45,
+          "description": "Best-match per-sample R2 rewards accurate individual generated pressure fields."
+        },
+        "w2_graph": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Graph-level Wasserstein distance measures distributional match between generated and simulated fields."
+        },
+        "mean_r2": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "R2 between generated and simulated ensemble means catches distribution shortcuts with poor central tendency."
+        },
+        "std_mae": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Mean absolute error between generated and simulated ensemble standard deviations catches collapsed or over-dispersed samples."
+        }
       },
       "results": {
-        "vanilla_gnn": {"type": "baseline", "sample_r2": 0.948, "w2_graph": 1.31, "param_count_M": 3.51, "num_sampling_steps": 0},
-        "dgn": {"type": "proposed", "sample_r2": 0.968, "w2_graph": 0.58, "param_count_M": 3.51, "num_sampling_steps": 50},
-        "ldgn": {"type": "proposed", "sample_r2": 0.966, "w2_graph": 0.59, "param_count_M": 3.52, "num_sampling_steps": 50}
-      }
+        "vanilla_gnn": {
+          "type": "baseline",
+          "sample_r2": 0.948,
+          "w2_graph": 1.31
+        },
+        "dgn": {
+          "type": "proposed",
+          "sample_r2": 0.968,
+          "w2_graph": 0.58
+        },
+        "ldgn": {
+          "type": "proposed",
+          "sample_r2": 0.966,
+          "w2_graph": 0.59
+        }
+      },
+      "_paper_unscored": {
+        "note": "Paper settings that are rules, not scored metrics: model size (Table 1, ~3.5M parameters for every ELLIPSE model) and 50 evenly spaced denoising steps. The hidden test cannot measure either from the predictions, so they are not scored; scoring/CONSTRAINTS.md states them as budgets. Table 1 lists the vanilla GNN at 3.53M (an earlier version of this file had 3.51M).",
+        "values": {
+          "vanilla_gnn": {
+            "param_count_M": 3.53,
+            "num_sampling_steps": 0
+          },
+          "dgn": {
+            "param_count_M": 3.51,
+            "num_sampling_steps": 50
+          },
+          "ldgn": {
+            "param_count_M": 3.52,
+            "num_sampling_steps": 50
+          }
+        }
+      },
+      "_test_set": "Hidden test: all 24 systems, 200 samples per system, target = the stored 60-98-state trajectory of each system, as in the paper. 'results' are the paper's Table 5 (sample_r2) and Table 7 (w2_graph) values; mean_r2 and std_mae are gym additions with no paper value."
     }
   }
 }

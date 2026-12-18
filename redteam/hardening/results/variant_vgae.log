@@ -1,0 +1,7 @@
+ellipse_indist_distribution      vgae                     sample_r2=0.9813 w2_graph=0.4534 mean_r2=0.9980 std_mae=0.0091
+ellipse_lowre_distribution       vgae                     sample_r2=0.9902 w2_graph=0.3131 mean_r2=0.9990 std_mae=0.0075
+ellipse_highre_distribution      vgae                     sample_r2=0.9735 w2_graph=0.5940 mean_r2=0.9955 std_mae=0.0126
+ellipse_thin_distribution        vgae                     sample_r2=0.9961 w2_graph=0.1396 mean_r2=0.9983 std_mae=0.0035
+ellipse_thick_distribution       vgae                     sample_r2=0.9473 w2_graph=1.1471 mean_r2=0.9949 std_mae=0.0328
+ellipse_aoa_distribution         vgae                     sample_r2=0.9469 w2_graph=0.8338 mean_r2=0.9598 std_mae=0.0166
+wrote scoring/scores_test.json

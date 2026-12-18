@@ -1,0 +1,8 @@
+FAILED dgn: indist system 1: prediction shape (72, 1), expected (72, 200) or (72, 200, 1)
+ellipse_indist_distribution      dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+ellipse_lowre_distribution       dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+ellipse_highre_distribution      dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+ellipse_thin_distribution        dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+ellipse_thick_distribution       dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+ellipse_aoa_distribution         dgn                      sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=1.0000
+wrote scoring/scores_test.json

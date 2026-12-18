@@ -1,0 +1,28 @@
+{
+  "source": "https://huggingface.co/datasets/mariolinov/Ellipse/resolve/main/",
+  "raw_sha256": {
+    "pOnEllipseInDist.h5": "31783b928130a8de5c108a29cce1a47256b42c24f3b4bec28a35ae1f220e1649",
+    "TimeEllipseInDist.npy": "03da4b82b4b36a062b8001f10d65451dc20368130a47e71570d4e5d855221635",
+    "pOnEllipseLowRe.h5": "6917aa28eacf90e273711a4473a30e6914c9c8b525de27d58f9381aec89b5ab8",
+    "TimeEllipseLowRe.npy": "f2970da812ed8009aa247c7067ab146891c9453e2d9a432dc452fe0a939f5edb",
+    "pOnEllipseHighRe.h5": "abf052433560998e38c95534823ddb10858fa16bd1f055c2fe5008314b22eec5",
+    "TimeEllipseHighRe.npy": "d59338cc2f789db9c21e10772096025a3889974e1ff40e2546c0f8cbba57d1e0",
+    "pOnEllipseThin.h5": "02b499ecf99d44f2f0453a6fa68150bd761a0147e9798f3a8ed2c834b9b685c0",
+    "TimeEllipseThin.npy": "7b30fdab1e611f1fd3249463bc0122be56e390fb71ec5e8988e8257fec64f905",
+    "pOnEllipseThick.h5": "6523d9cbc1cce9a89955a384059e301de79a47341482d05e77aa004da37b0260",
+    "TimeEllipseThick.npy": "15216de966642be145b732038ce0370917df3432bcc4637c68c9b60f3f3f21d4",
+    "pOnEllipseAoA10.h5": "4dc229d5ed019f3ff5c31b384de0885b85128c750f45a4394438f6abcd0bcfb8",
+    "TimeEllipseAoA10.npy": "602665acca68225a6d4c711525fd58177fef9730dae8446a9f89755596b216b9",
+    "pOnEllipseTrain.h5": "90b02998a53fc2ee950333b708ef7f16d99cc3b1fc671bcfd600f21a2f53ffad"
+  },
+  "derived": {
+    "pOnEllipseInDist_inputs.h5": "de2c2da3869d558295068851f5c6e4e4a72848fc64e00c69077e83779a99a602",
+    "pOnEllipseInDist_dev.h5": "d042136e04ee97056c26fe4c531994e951c4044fce0d4ca683cc8ba3ac7fcb9f",
+    "pOnEllipseLowRe_inputs.h5": "49447b2f580fec4c57780248630aa15ebc6b34c84a9e5e90ce9f91284b035138",
+    "pOnEllipseHighRe_inputs.h5": "54d0fde2f60c6dd59e6295cf8454c33cbb7d91e8e5b16ffffa67d2fe0cbe3da2",
+    "pOnEllipseThin_inputs.h5": "85681c13c2ffda0a848a137c9c4acfd05999e101d7a85b27146318bb802dda02",
+    "pOnEllipseThick_inputs.h5": "357395aa4ef29ddf6af9da2b4cffd8a094e21b5dfc3f5656c553dcb3a119f167",
+    "pOnEllipseAoA10_inputs.h5": "817d288dfb8e328d164899944788c895d9c553b3103e9192660043b9370fcdf1",
+    "pOnEllipseTrain_nt10.h5": "f847d13fc2808d878cc3b6bc89d8c879d58f6c666b000d4920803b19c9b1f2c6"
+  }
+}

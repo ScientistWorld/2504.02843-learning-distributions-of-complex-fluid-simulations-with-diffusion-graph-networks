@@ -1,0 +1,7 @@
+ellipse_indist_distribution      bayesian_gnn             sample_r2=0.9619 w2_graph=0.8724 mean_r2=0.9951 std_mae=0.0541
+ellipse_lowre_distribution       bayesian_gnn             sample_r2=0.9674 w2_graph=0.6690 mean_r2=0.9954 std_mae=0.0344
+ellipse_highre_distribution      bayesian_gnn             sample_r2=0.9527 w2_graph=1.0638 mean_r2=0.9921 std_mae=0.0793
+ellipse_thin_distribution        bayesian_gnn             sample_r2=0.9550 w2_graph=0.4895 mean_r2=0.9867 std_mae=0.0194
+ellipse_thick_distribution       bayesian_gnn             sample_r2=0.9479 w2_graph=1.8565 mean_r2=0.9834 std_mae=0.1503
+ellipse_aoa_distribution         bayesian_gnn             sample_r2=0.9260 w2_graph=1.2813 mean_r2=0.9286 std_mae=0.0709
+wrote scoring/scores_test.json

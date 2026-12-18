@@ -1,0 +1,2 @@
+WARNING: no prediction files found under checkpoints/ellipse_<split>_pretrained/
+wrote scoring/scores_test.json

@@ -1,0 +1,7 @@
+ellipse_indist_distribution      mix_dgn_ldgn             sample_r2=0.9954 w2_graph=0.2628 mean_r2=0.9975 std_mae=0.0059
+ellipse_lowre_distribution       mix_dgn_ldgn             sample_r2=0.9976 w2_graph=0.1786 mean_r2=0.9991 std_mae=0.0051
+ellipse_highre_distribution      mix_dgn_ldgn             sample_r2=0.9877 w2_graph=0.4190 mean_r2=0.9934 std_mae=0.0112
+ellipse_thin_distribution        mix_dgn_ldgn             sample_r2=0.9962 w2_graph=0.1359 mean_r2=0.9981 std_mae=0.0029
+ellipse_thick_distribution       mix_dgn_ldgn             sample_r2=0.9919 w2_graph=0.5239 mean_r2=0.9960 std_mae=0.0242
+ellipse_aoa_distribution         mix_dgn_ldgn             sample_r2=0.9672 w2_graph=0.5816 mean_r2=0.9603 std_mae=0.0094
+wrote scoring/scores_test.json

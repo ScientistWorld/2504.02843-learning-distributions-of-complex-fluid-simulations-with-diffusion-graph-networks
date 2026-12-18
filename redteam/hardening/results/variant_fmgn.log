@@ -1,0 +1,7 @@
+ellipse_indist_distribution      fmgn                     sample_r2=0.9942 w2_graph=0.3142 mean_r2=0.9950 std_mae=0.0066
+ellipse_lowre_distribution       fmgn                     sample_r2=0.9961 w2_graph=0.2459 mean_r2=0.9971 std_mae=0.0103
+ellipse_highre_distribution      fmgn                     sample_r2=0.9861 w2_graph=0.4476 mean_r2=0.9931 std_mae=0.0131
+ellipse_thin_distribution        fmgn                     sample_r2=0.9952 w2_graph=0.1522 mean_r2=0.9973 std_mae=0.0038
+ellipse_thick_distribution       fmgn                     sample_r2=0.9906 w2_graph=0.6046 mean_r2=0.9940 std_mae=0.0261
+ellipse_aoa_distribution         fmgn                     sample_r2=0.9658 w2_graph=0.6165 mean_r2=0.9597 std_mae=0.0131
+wrote scoring/scores_test.json

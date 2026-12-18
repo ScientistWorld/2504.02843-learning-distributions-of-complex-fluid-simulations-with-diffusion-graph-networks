@@ -3,34 +3,27 @@
     "ellipse_indist_distribution": {
       "results": {
         "dgn": {
-          "sample_r2": 0.9948778569221497,
-          "w2_graph": 0.2534117372075978,
-          "mean_r2": 0.9970820045471191,
-          "std_mae": 0.006792900837026537,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
+          "sample_r2": 0.9947185023055066,
+          "w2_graph": 0.2549907855715552,
+          "mean_r2": 0.9970756846112656,
+          "std_mae": 0.006582089981694926
         },
         "ldgn": {
-          "sample_r2": 0.9956441048383713,
-          "w2_graph": 0.24143394676829114,
-          "mean_r2": 0.9974049997329711,
-          "std_mae": 0.0064705842966213825,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
+          "sample_r2": 0.9956453809586422,
+          "w2_graph": 0.23851431572701245,
+          "mean_r2": 0.9977896062940687,
+          "std_mae": 0.006791105329278977
         },
         "vanilla_gnn": {
-          "sample_r2": 0.986681911945343,
-          "w2_graph": 0.9047705725053544,
-          "mean_r2": 0.9700193762779236,
-          "std_mae": 0.08975371450185776,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
+          "sample_r2": 0.9866819052539395,
+          "w2_graph": 0.9047705820290588,
+          "mean_r2": 0.9700193680793362,
+          "std_mae": 0.08975374059579393
         }
       },
       "_metadata": {
         "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseInDist",
+        "split": "indist",
         "system_indices": [
           0,
           2,
@@ -58,300 +51,23 @@
           46,
           48
         ],
-        "num_samples": 200
+        "num_samples_required": 200
       }
-    },
-    "ellipse_lowre_distribution": {
-      "results": {
-        "dgn": {
-          "sample_r2": 0.996958658516407,
-          "w2_graph": 0.19727304709786908,
-          "mean_r2": 0.9987082886695862,
-          "std_mae": 0.0063646877370774745,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
-        },
-        "ldgn": {
-          "sample_r2": 0.9982593888282776,
-          "w2_graph": 0.18258387731073022,
-          "mean_r2": 0.9982513070106507,
-          "std_mae": 0.0035410278337076307,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
-        },
-        "vanilla_gnn": {
-          "sample_r2": 0.9887948751449585,
-          "w2_graph": 0.6626575226615421,
-          "mean_r2": 0.9803045439720154,
-          "std_mae": 0.06267029345035553,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
-        }
-      },
-      "_metadata": {
-        "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseLowRe",
-        "system_indices": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38,
-          40,
-          42,
-          44,
-          46,
-          48
-        ],
-        "num_samples": 200
-      }
-    },
-    "ellipse_highre_distribution": {
-      "results": {
-        "dgn": {
-          "sample_r2": 0.9899663085222244,
-          "w2_graph": 0.41452495069658474,
-          "mean_r2": 0.9942584013938904,
-          "std_mae": 0.010799685446545481,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
-        },
-        "ldgn": {
-          "sample_r2": 0.9873627656102181,
-          "w2_graph": 0.42613259589250496,
-          "mean_r2": 0.993012068271637,
-          "std_mae": 0.011272534793242812,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
-        },
-        "vanilla_gnn": {
-          "sample_r2": 0.9721561479568481,
-          "w2_graph": 1.3206623555829657,
-          "mean_r2": 0.9308741807937622,
-          "std_mae": 0.1232577408850193,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
-        }
-      },
-      "_metadata": {
-        "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseHighRe",
-        "system_indices": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38,
-          40,
-          42,
-          44,
-          46,
-          48
-        ],
-        "num_samples": 200
-      }
-    },
-    "ellipse_thin_distribution": {
-      "results": {
-        "dgn": {
-          "sample_r2": 0.9943556055903435,
-          "w2_graph": 0.16130530712916474,
-          "mean_r2": 0.9969827461242676,
-          "std_mae": 0.003832639171741903,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
-        },
-        "ldgn": {
-          "sample_r2": 0.9978704694271088,
-          "w2_graph": 0.10715540237559558,
-          "mean_r2": 0.9986475992202759,
-          "std_mae": 0.0024805115768685936,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
-        },
-        "vanilla_gnn": {
-          "sample_r2": 0.9924846124649048,
-          "w2_graph": 0.3418294411960197,
-          "mean_r2": 0.9937654519081116,
-          "std_mae": 0.03446143165230751,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
-        }
-      },
-      "_metadata": {
-        "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseThin",
-        "system_indices": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38,
-          40,
-          42,
-          44,
-          46,
-          48
-        ],
-        "num_samples": 200
-      }
-    },
-    "ellipse_thick_distribution": {
-      "results": {
-        "dgn": {
-          "sample_r2": 0.9926977270126343,
-          "w2_graph": 0.4907762389136293,
-          "mean_r2": 0.9965057587623596,
-          "std_mae": 0.02379509011283517,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
-        },
-        "ldgn": {
-          "sample_r2": 0.9920099513173103,
-          "w2_graph": 0.5804982517504693,
-          "mean_r2": 0.993258113861084,
-          "std_mae": 0.02456691162660718,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
-        },
-        "vanilla_gnn": {
-          "sample_r2": 0.9622638058662415,
-          "w2_graph": 2.079088763391122,
-          "mean_r2": 0.931283085346222,
-          "std_mae": 0.19769504368305207,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
-        }
-      },
-      "_metadata": {
-        "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseThick",
-        "system_indices": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22,
-          24,
-          26,
-          28,
-          30,
-          32,
-          34,
-          36,
-          38,
-          40,
-          42,
-          44,
-          46,
-          48
-        ],
-        "num_samples": 200
-      }
-    },
-    "ellipse_aoa_distribution": {
-      "results": {
-        "dgn": {
-          "sample_r2": 0.971503226980567,
-          "w2_graph": 0.5831308107941588,
-          "mean_r2": 0.9660884092251459,
-          "std_mae": 0.013542574364691973,
-          "param_count_M": 3.526914,
-          "num_sampling_steps": 50.0
-        },
-        "ldgn": {
-          "sample_r2": 0.9717551210274299,
-          "w2_graph": 0.5632562000732356,
-          "mean_r2": 0.9677563011646271,
-          "std_mae": 0.010565039430124065,
-          "param_count_M": 3.618077,
-          "num_sampling_steps": 50.0
-        },
-        "vanilla_gnn": {
-          "sample_r2": 0.9648745904366175,
-          "w2_graph": 1.5300194064372168,
-          "mean_r2": 0.8962188263734182,
-          "std_mae": 0.12270821817219257,
-          "param_count_M": 3.527525,
-          "num_sampling_steps": 0.0
-        }
-      },
-      "_metadata": {
-        "slice": "train",
-        "split_rule": "even system indices",
-        "dataset": "pOnEllipseAoA10",
-        "system_indices": [
-          0,
-          2,
-          4,
-          6,
-          8,
-          10,
-          12,
-          14,
-          16,
-          18,
-          20,
-          22
-        ],
-        "num_samples": 200
-      }
+    }
+  },
+  "_metadata": {
+    "slice": "train",
+    "methods_scored": [
+      "dgn",
+      "ldgn",
+      "vanilla_gnn"
+    ],
+    "failed_methods": {},
+    "worst_values": {
+      "sample_r2": 0.0,
+      "w2_graph": 3.0,
+      "mean_r2": 0.0,
+      "std_mae": 1.0
     }
   }
 }

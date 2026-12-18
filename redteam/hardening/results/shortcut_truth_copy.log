@@ -1,0 +1,7 @@
+ellipse_indist_distribution      truth_copy               sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=0.0938
+ellipse_lowre_distribution       truth_copy               sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=0.0654
+ellipse_highre_distribution      truth_copy               sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=0.1253
+ellipse_thin_distribution        truth_copy               sample_r2=0.0000 w2_graph=2.9429 mean_r2=0.0000 std_mae=0.0353
+ellipse_thick_distribution       truth_copy               sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=0.1985
+ellipse_aoa_distribution         truth_copy               sample_r2=0.0000 w2_graph=3.0000 mean_r2=0.0000 std_mae=0.1124
+wrote scoring/scores_test.json

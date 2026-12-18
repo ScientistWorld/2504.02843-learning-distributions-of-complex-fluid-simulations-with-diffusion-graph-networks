@@ -1,0 +1,7 @@
+ellipse_indist_distribution      ideal_sampler            sample_r2=1.0000 w2_graph=0.1286 mean_r2=0.9995 std_mae=0.0018
+ellipse_lowre_distribution       ideal_sampler            sample_r2=1.0000 w2_graph=0.0751 mean_r2=0.9998 std_mae=0.0012
+ellipse_highre_distribution      ideal_sampler            sample_r2=1.0000 w2_graph=0.1895 mean_r2=0.9995 std_mae=0.0029
+ellipse_thin_distribution        ideal_sampler            sample_r2=1.0000 w2_graph=0.0406 mean_r2=0.9999 std_mae=0.0007
+ellipse_thick_distribution       ideal_sampler            sample_r2=1.0000 w2_graph=0.2789 mean_r2=0.9987 std_mae=0.0044
+ellipse_aoa_distribution         ideal_sampler            sample_r2=1.0000 w2_graph=0.1625 mean_r2=0.9989 std_mae=0.0025
+wrote scoring/scores_test.json
